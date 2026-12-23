@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiosk98.example/schema/player.schema.json",
+  "title": "Kiosk 98 Player Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "country",
+    "countryCode",
+    "position",
+    "era",
+    "activeYears",
+    "peakYears",
+    "rating",
+    "attributes",
+    "rarity",
+    "bio",
+    "dataStatus",
+    "sources",
+    "portrait"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^K98-[A-Z0-9]{2,6}-[0-9]{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "nameVariants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    },
+    "countryCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,3}$"
+    },
+    "position": {
+      "enum": [
+        "GK",
+        "DF",
+        "MF",
+        "FW"
+      ]
+    },
+    "era": {
+      "enum": [
+        "1970s",
+        "1980s",
+        "1990s",
+        "2000s",
+        "2010s",
+        "2020s",
+        "multi-era"
+      ]
+    },
+    "activeYears": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2035
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2035
+        }
+      }
+    },
+    "peakYears": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2035
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2035
+        }
+      }
+    },
+    "birthYear": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1870,
+      "maximum": 2035
+    },
+    "rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shooting",
+        "defending",
+        "pace",
+        "technique",
+        "passing",
+        "strength"
+      ],
+      "properties": {
+        "shooting": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "defending": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "pace": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "technique": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "passing": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "strength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary",
+        "icon"
+      ]
+    },
+    "bio": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 420
+    },
+    "dataStatus": {
+      "enum": [
+        "verified",
+        "needs-review",
+        "provisional"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "publisher",
+          "claim",
+          "url",
+          "checkedOn"
+        ],
+        "properties": {
+          "publisher": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "portrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset",
+        "style",
+        "licenseStatus"
+      ],
+      "properties": {
+        "asset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style": {
+          "const": "original-1990s-football-card-illustration"
+        },
+        "licenseStatus": {
+          "enum": [
+            "original",
+            "pending",
+            "not-created"
+          ]
+        }
+      }
+    },
+    "identityNote": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "sourceDataset": {
+      "type": "string"
+    }
+  }
+}
