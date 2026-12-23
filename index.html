@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142d29">
+<title>КИОСК 98 — Grand Collection Edition</title>
+<style>
+:root{--bg:#101d1b;--panel:#1a302b;--panel2:#223b34;--paper:#f0e5c9;--ink:#172521;--muted:#a9b9ad;--gold:#e5bd68;--red:#c85c4e;--line:#3a5549;--green:#9dc6a5}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:#f4f0e4;background:radial-gradient(ellipse at 50% -20%,#35564a 0,#142522 52%,#0e1716 100%);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{border:1px solid #6d8b76;background:#e8d8ae;color:#1b2b24;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer;transition:.18s transform,.18s filter}button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(135deg,#e9c779,#c99b4e);border-color:#f5dc9b}.ghost{background:#263e36;color:#f5ecd4;border-color:#587365}.danger{background:#7d3c35;color:#fff0dd;border-color:#b86c5d}.app{max-width:1180px;margin:auto;padding:16px 18px 34px}.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 4px 16px}.logo{font-weight:1000;font-size:clamp(25px,4vw,39px);letter-spacing:2px;line-height:1;color:#f4e7c7}.logo span{color:var(--gold)}.sublogo{font-size:10px;letter-spacing:4px;color:#a8c1ad;margin-top:8px}.hud{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#203830;border:1px solid #496657;border-radius:30px;padding:8px 12px;color:#f3e7c9;font-weight:750;font-size:13px}.scene{height:170px;border:1px solid #6d876c;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(#89aeb0 0 57%,#6d895e 57% 77%,#9b8768 77%);box-shadow:0 12px 30px #0004}.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,#ffffff0b 59px 60px)}.city{position:absolute;bottom:40px;left:5%;width:24%;height:100px;background:repeating-linear-gradient(90deg,#d2c4a4 0 18px,#7b8277 18px 22px,#c3b79d 22px 40px);border:4px solid #7d7868}.kiosk{position:absolute;bottom:13px;left:36%;width:28%;height:125px;background:#a65d3b;border:5px solid #593c2b;box-shadow:7px 7px #0003}.sign{position:absolute;top:-26px;left:-9px;right:-9px;background:#edc76f;border:3px solid #68462d;text-align:center;color:#573a28;font:900 15px monospace;padding:3px}.awning{height:23px;background:repeating-linear-gradient(90deg,#a63c34 0 19px,#f0d8a5 19px 38px);border-bottom:4px solid #69472e}.window{margin:8px auto;width:84%;height:63px;background:#273a34;border:4px solid #dfb879;display:flex;align-items:end;justify-content:center;gap:5px;padding:4px}.mag{width:24%;height:47px;background:#315c70;color:#fff0c9;text-align:center;font:900 9px monospace;padding-top:8px;border:2px solid #e8d29b}.mag:nth-child(2){background:#a83d32}.mag:nth-child(3){background:#557148}.mag:nth-child(4){background:#b18a36}.ball{position:absolute;right:9%;bottom:10px;font-size:37px}.cloud{position:absolute;left:14%;top:16px;font-size:30px;opacity:.65}.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.nav button{background:#203830;color:#e8e4d7;border:1px solid #456657;padding:12px 6px}.nav button.active{background:#e5c579;color:#1b2b24;border-color:#f4dfa5}.main{background:linear-gradient(150deg,#1b302a,#152722);border:1px solid #395448;border-radius:18px;padding:clamp(13px,3vw,24px);min-height:440px;box-shadow:0 15px 40px #0003}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.section-head h2{margin:0;font-size:clamp(21px,3vw,28px);color:#f3e6c6}.muted{color:var(--muted);font-size:13px}.pack-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:18px}.pack-show{min-height:280px;border-radius:16px;background:linear-gradient(145deg,#294b3d,#162c27);border:1px solid #56715c;display:grid;place-items:center;position:relative;overflow:hidden}.pack-art{width:min(230px,65%);aspect-ratio:3/4;border:5px solid #e6c578;border-radius:12px;background:repeating-linear-gradient(135deg,#a83f35 0 17px,#c75d43 17px 34px);box-shadow:0 18px 28px #0006;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px;color:#ffe9b8;text-align:center;transform:rotate(-4deg)}.pack-art.tearing{animation:tear .7s ease both}@keyframes tear{0%{transform:rotate(-4deg) scale(1);opacity:1}55%{transform:rotate(8deg) scale(1.05)}100%{transform:rotate(24deg) scale(.7);opacity:.2;filter:blur(2px)}}.pack-art strong{font:1000 29px Georgia,serif;text-shadow:2px 3px #55291f}.pack-art .ballbig{font-size:70px;text-shadow:3px 4px #542e24}.pack-art small{font-weight:900;letter-spacing:3px}.pack-info{display:flex;flex-direction:column;gap:12px}.offer{background:#223c33;border:1px solid #456456;border-radius:14px;padding:14px}.offer h3{margin:0 0 4px;color:#f2dfb6}.offer p{margin:0 0 12px;color:#b8c8bc;font-size:13px}.offer .price{font-weight:900;color:var(--gold);font-size:19px}.pack-actions{display:flex;gap:8px;flex-wrap:wrap}.progress{height:9px;background:#0d1b18;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#83b68c,#e3c36f);border-radius:20px}.statsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#203830;border:1px solid #3c5a4a;padding:12px;border-radius:12px}.stat b{display:block;font-size:21px;color:#f1d28d}.stat span{font-size:11px;color:#b6c7b9}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters input,.filters select,.setting input[type=range]{background:#10231f;color:#f4ead1;border:1px solid #4d6c5a;border-radius:9px;padding:9px;min-width:0}.filters input{flex:1;min-width:130px}.filters select{max-width:100%}.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.card{position:relative;perspective:900px;min-width:0;cursor:pointer}.card-inner{position:relative;transition:transform .65s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;min-height:240px}.card.flipped .card-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;border:3px solid #b5a06f;background:linear-gradient(145deg,#f3e7c7,#d8c49a);color:#23312a;padding:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 7px 15px #0004}.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#dce6d6,#a9c1a8);border-color:#63816a}.card.common .face{border-color:#a69c83}.card.silver .face{border-color:#b9c9d0;background:linear-gradient(145deg,#edf2ee,#c6d2d0)}.card.gold .face{border-color:#e4bd5b;background:linear-gradient(145deg,#fff0b7,#d8b65f)}.card.legendary .face{border-color:#d9896b;background:linear-gradient(145deg,#f8d4a9,#d98c73)}.card-no{font:800 10px monospace;display:flex;justify-content:space-between}.rarity-label{font-size:9px;text-transform:uppercase;letter-spacing:1px}.portrait{height:119px;margin:7px -1px 5px;border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--shirt),#1b2e2a 90%)}.portrait:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fff5 0 2%,transparent 42%),repeating-linear-gradient(120deg,transparent 0 18px,#ffffff0c 19px 20px)}.portrait svg{width:90px;height:110px;position:relative;z-index:1;filter:drop-shadow(2px 4px 2px #0004)}.ovr{position:absolute;z-index:2;top:5px;left:5px;background:#f3d37d;color:#29372c;border-radius:6px;padding:3px 6px;font-weight:1000}.player-name{font-weight:950;font-size:13px;line-height:1.15;min-height:30px}.player-meta{font-size:10px;color:#59675b;margin-top:3px}.dupe{position:absolute;right:7px;top:7px;background:#243c32;color:#fff0c8;border-radius:30px;padding:3px 7px;font-size:10px;font-weight:900;z-index:3}.back h4{margin:7px 0 3px;font-size:14px}.statline{display:flex;justify-content:space-between;font-size:11px;margin:5px 0 2px}.statline b{font-size:11px}.mini-bar{height:5px;border-radius:9px;background:#a8b7a4;overflow:hidden}.mini-bar i{display:block;height:100%;background:#386b4a}.empty-card{min-height:240px;border:2px dashed #60796b;border-radius:13px;background:#1a302a;display:grid;place-items:center;text-align:center;color:#8da393;padding:10px}.pack-results{margin-top:16px}.reveal-card{width:min(100%,210px);margin:auto;animation:rise .45s ease both}.reveal-card .card-inner{min-height:300px}.reveal-card .portrait{height:160px}.reveal-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}.rare-flash{animation:glow 1.2s ease-in-out 2}@keyframes glow{50%{filter:drop-shadow(0 0 20px #f4d47b)}}.list{display:grid;gap:8px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#203830;border:1px solid #405d4c;padding:10px;border-radius:11px}.rowitem b{color:#f2e4c3}.rowitem small{display:block;color:#a9b9ad}.rowitem button{padding:7px 10px}.achievement{display:flex;gap:10px;align-items:center}.achievement .medal{font-size:26px}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.setting{background:#203830;border:1px solid #405d4c;padding:13px;border-radius:12px}.setting label{display:block;font-weight:800;margin-bottom:7px}.setting input[type=range]{width:100%;padding:0}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#f1dfb6;color:#182b23;border:2px solid #b08c4b;border-radius:12px;padding:11px 16px;box-shadow:0 10px 25px #0007;z-index:20;max-width:calc(100vw - 24px);text-align:center;font-weight:750}.hidden{display:none!important}.footer{padding:16px 5px;color:#83998b;font-size:11px;text-align:center}.modal{position:fixed;inset:0;background:#07110edb;display:grid;place-items:center;padding:16px;z-index:30}.modalbox{background:#1b3029;border:1px solid #68816b;border-radius:16px;padding:20px;max-width:430px;width:100%;box-shadow:0 20px 60px #0008}.modalbox h3{margin-top:0;color:#f1dba9}.modalbox p{color:#c3d0c4}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.badge{display:inline-block;border:1px solid #69816e;border-radius:20px;padding:3px 8px;font-size:11px;color:#d9e6d5}
+@media(max-width:700px){.app{padding:10px 10px 24px}.scene{height:145px}.city{height:75px}.kiosk{height:105px;left:29%;width:42%}.window{height:49px}.mag{height:36px;font-size:7px}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.pack-layout{grid-template-columns:1fr}.pack-show{min-height:230px}.pack-art{width:160px}.statsgrid{grid-template-columns:repeat(3,1fr)}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-inner{min-height:226px}.portrait{height:105px}.reveal-card{width:190px}.settings{grid-template-columns:1fr}.rowitem{align-items:flex-start}.rowitem button{white-space:nowrap}}
+@media(max-width:360px){.hud{width:100%}.chip{font-size:11px;padding:7px 9px}.album-grid{gap:7px}.face{padding:6px}.player-name{font-size:12px}.portrait{height:92px}.card-inner{min-height:215px}.statsgrid{gap:5px}.stat{padding:8px}.stat b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== KIOSK 98 ANNIVERSARY UPDATE ===== */
+:root{--motion:cubic-bezier(.2,.8,.2,1)}
+button,.card-inner,.pack-art,.offer{will-change:transform}
+button{transition:transform .16s var(--motion),filter .16s ease,box-shadow .16s ease}
+.card-inner{transition:transform .52s var(--motion)}
+.pack-show{isolation:isolate}
+.pack-art{position:relative;transform:translateZ(0);overflow:visible;will-change:transform,opacity,filter}
+.pack-art:before,.pack-art:after{content:"";position:absolute;inset:-5px;border:3px solid #f4d58c;border-radius:12px;pointer-events:none;opacity:0}
+.pack-art:before{background:linear-gradient(115deg,transparent 46%,#fff9 49%,#fff 50%,#fff2 52%,transparent 55%);background-size:230% 100%}
+.pack-art.tearing{animation:zip-crinkle .95s var(--motion) both}
+.pack-art.tearing:before{opacity:1;animation:zip-glint .72s ease-out both}
+.pack-art.tearing:after{opacity:1;inset:50% -5px auto;height:3px;background:#ffe8a6;box-shadow:0 0 16px #ffe8a6;animation:zip-seam .8s .12s var(--motion) both}
+@keyframes zip-crinkle{0%{transform:rotate(-4deg) scale(1)}18%{transform:rotate(-7deg) scale(1.025, .98)}36%{transform:rotate(5deg) scale(.99,1.03)}55%{transform:rotate(-2deg) scale(1.04,.98)}75%{transform:translateY(-9px) rotate(2deg) scale(1.02)}100%{transform:translateY(-30px) rotate(8deg) scale(.78);opacity:0;filter:blur(3px)}}
+@keyframes zip-glint{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes zip-seam{0%{transform:scaleX(.05);opacity:0}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) translateY(28px);opacity:0}}
+.pack-open-stage{min-height:240px;display:grid;place-items:center;text-align:center;padding:18px;animation:rise .35s ease both}
+.pack-open-stage .zip-icon{font-size:76px;filter:drop-shadow(0 10px 12px #0005);animation:zip-bounce .8s var(--motion) infinite alternate}
+@keyframes zip-bounce{to{transform:translateY(-7px) rotate(3deg)}}
+.reveal-card{animation:card-unseal .55s var(--motion) both}
+@keyframes card-unseal{0%{opacity:0;transform:translateY(25px) rotateX(18deg) scale(.86);filter:blur(5px)}70%{opacity:1;transform:translateY(-4px) rotateX(0) scale(1.025);filter:none}100%{transform:none}}
+.reveal-card .card{touch-action:manipulation}
+.pack-results .rare-flash{animation:legend-pulse 1.4s ease-in-out 2}
+@keyframes legend-pulse{0%,100%{filter:drop-shadow(0 0 0 #f6d78b)}50%{filter:drop-shadow(0 0 22px #f6d78b) drop-shadow(0 0 38px #cf8059)}}
+@media(prefers-reduced-motion:reduce){.pack-art.tearing,.pack-open-stage .zip-icon,.reveal-card,.pack-results .rare-flash{animation:none!important}}
+
+
+.story-hero{padding:18px;border-radius:14px;background:linear-gradient(120deg,#304b3d,#172923);border:1px solid #6b8265;margin-bottom:14px}.story-hero h2{color:#f2d89e;margin:0 0 7px}.story-quote{font:italic 17px Georgia,serif;color:#f1dfba}.tap-zone{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tap-button{min-height:110px;font-size:19px;background:radial-gradient(circle at 50% 20%,#f1d78e,#b98743);border:3px solid #f5df9e}.series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.series-card{padding:14px;background:#203830;border:1px solid #55705c;border-radius:13px}.series-card h3{margin:0 0 6px;color:#f0d99f}.series-card .muted{margin:5px 0 10px}.museum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.rowitem summary{cursor:pointer;list-style-position:inside}.rowitem details[open]{background:#263f35}.museum-slot{min-height:130px;border:1px dashed #7b8e73;border-radius:12px;display:grid;place-items:center;text-align:center;padding:10px;background:#1a302a}.meter{font-weight:900;color:#f1d28d}.small-note{font-size:11px;color:#9eafa2}.pitch-line{height:3px;background:#78936d;margin:12px 0;opacity:.5}
+@media(max-width:700px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.tap-zone{grid-template-columns:1fr}.series-grid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="app">
+<header class="mast"><div><div class="logo">⚽ КИОСК <span>98</span></div><div class="sublogo">GRAND COLLECTION EDITION · ЛЕГЕНДЫ ФУТБОЛА · ИСТОРИЯ ОДНОЙ МЕЧТЫ</div></div><div class="hud"><span class="chip" id="money">💰 0</span><span class="chip" id="owned">📒 0/200</span><span class="chip" id="day">☀ День 1</span></div></header>
+<div class="scene" aria-label="Ретро киоск с футбольными карточками"><div class="cloud">☁</div><div class="city"></div><div class="kiosk"><div class="sign">ГАЗЕТЫ • СПОРТ • КАРТОЧКИ</div><div class="awning"></div><div class="window"><div class="mag">ФУТБОЛ<br>98</div><div class="mag">SPORT<br>★</div><div class="mag">ЛИГИ<br>90</div><div class="mag">★<br>98</div></div></div><div class="ball">⚽</div></div>
+<nav class="nav" id="nav"><button data-tab="shop">🏪 Киоск</button><button data-tab="album">📒 Альбом</button><button data-tab="duplicates">♻ Дубликаты</button><button data-tab="earn">🪙 Монеты</button><button data-tab="achievements">🏅 Достижения</button><button data-tab="story">📖 История</button><button data-tab="collections">🏆 Альбомы</button><button data-tab="trade">🤝 Обмен</button><button data-tab="museum">🖼 Музей</button><button data-tab="encyclopedia">📚 Энциклопедия</button><button data-tab="more">⚙ Ещё</button></nav>
+<main class="main" id="main" aria-live="polite"></main>
+<div class="footer">КИОСК 98 · автономная коллекционная игра · выпуск 1: 200 футболистов из запланированной большой коллекции · рейтинги условные</div></div>
+<div id="toast" class="toast hidden" role="status"></div><div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox" id="modalbox"></div></div>
+<script>
+'use strict';
+const RAW = `Пеле|Бразилия|FW
+Диего Марадона|Аргентина|MF
+Йохан Кройф|Нидерланды|FW
+Франц Беккенбауэр|Германия|DF
+Эйсебио|Португалия|FW
+Мишель Платини|Франция|MF
+Зико|Бразилия|MF
+Паоло Росси|Италия|FW
+Гарринча|Бразилия|FW
+Бобби Чарльтон|Англия|MF
+Роналдо|Бразилия|FW
+Зинедин Зидан|Франция|MF
+Роналдиньо|Бразилия|MF
+Ривалдо|Бразилия|FW
+Паоло Мальдини|Италия|DF
+Марко ван Бастен|Нидерланды|FW
+Рууд Гуллит|Нидерланды|MF
+Франко Барези|Италия|DF
+Роберто Баджо|Италия|FW
+Ромарио|Бразилия|FW
+Лотар Маттеус|Германия|MF
+Алессандро Дель Пьеро|Италия|FW
+Тьерри Анри|Франция|FW
+Деннис Бергкамп|Нидерланды|FW
+Габриэль Батистута|Аргентина|FW
+Дэвид Бекхэм|Англия|MF
+Луиш Фигу|Португалия|MF
+Эрик Кантона|Франция|FW
+Христо Стоичков|Болгария|FW
+Георге Хаджи|Румыния|MF
+Давор Шукер|Хорватия|FW
+Джордж Веа|Либерия|FW
+Самюэль Это'о|Камерун|FW
+Джей-Джей Окоча|Нигерия|MF
+Павел Недвед|Чехия|MF
+Андрей Шевченко|Украина|FW
+Роберто Карлос|Бразилия|DF
+Кафу|Бразилия|DF
+Фабио Каннаваро|Италия|DF
+Алессандро Неста|Италия|DF
+Фернандо Йерро|Испания|DF
+Рауль|Испания|FW
+Фернандо Редондо|Аргентина|MF
+Хуан Себастьян Верон|Аргентина|MF
+Эрнан Креспо|Аргентина|FW
+Хавьер Дзанетти|Аргентина|DF
+Габриэль Батистута|Аргентина|FW
+Клаудио Каниджа|Аргентина|FW
+Энцо Франческоли|Уругвай|MF
+Диего Форлан|Уругвай|FW
+Карлос Вальдеррама|Колумбия|MF
+Рене Игита|Колумбия|GK
+Иван Саморано|Чили|FW
+Марсело Салас|Чили|FW
+Элиас Фигероа|Чили|DF
+Хосе Луис Чилаверт|Парагвай|GK
+Карлос Гамарра|Парагвай|DF
+Роке Санта Крус|Парагвай|FW
+Хосе Насасси|Уругвай|DF
+Обдулио Варела|Уругвай|MF
+Леонидас да Силва|Бразилия|FW
+Сократес|Бразилия|MF
+Фалькао|Бразилия|MF
+Жаирзиньо|Бразилия|FW
+Тостао|Бразилия|FW
+Карека|Бразилия|FW
+Бебето|Бразилия|FW
+Дунга|Бразилия|MF
+Ромарио|Бразилия|FW
+Жуниор|Бразилия|DF
+Диди|Бразилия|MF
+Нилтон Сантос|Бразилия|DF
+Жилмар|Бразилия|GK
+Клаудио Таффарел|Бразилия|GK
+Эдвин ван дер Сар|Нидерланды|GK
+Эдвин ван дер Сар|Нидерланды|GK
+Эдвин ван дер Сар|Нидерланды|GK
+Патрик Клюйверт|Нидерланды|FW
+Кларенс Зеедорф|Нидерланды|MF
+Эдгар Давидс|Нидерланды|MF
+Франк Райкард|Нидерланды|MF
+Рональд Куман|Нидерланды|DF
+Яри Литманен|Финляндия|MF
+Петер Шмейхель|Дания|GK
+Микаэль Лаудруп|Дания|MF
+Брайан Лаудруп|Дания|FW
+Аллан Симонсен|Дания|FW
+Томас Бролин|Швеция|FW
+Хенрик Ларссон|Швеция|FW
+Фредрик Юнгберг|Швеция|MF
+Петер Шилтон|Англия|GK
+Гордон Бэнкс|Англия|GK
+Питер Бирдсли|Англия|FW
+Алан Ширер|Англия|FW
+Пол Гаскойн|Англия|MF
+Пол Скоулз|Англия|MF
+Рой Кин|Ирландия|MF
+Райан Гиггз|Уэльс|MF
+Джон Барнс|Англия|FW
+Гари Линекер|Англия|FW
+Тедди Шерингем|Англия|FW
+Стив Макманаман|Англия|MF
+Джейми Каррагер|Англия|DF
+Джузеппе Бергоми|Италия|DF
+Джанлука Виалли|Италия|FW
+Роберто Донадони|Италия|MF
+Джанфранко Дзола|Италия|FW
+Дино Баджо|Италия|MF
+Джанлуиджи Буффон|Италия|GK
+Джанлука Пальюка|Италия|GK
+Кристиан Вьери|Италия|FW
+Франческо Тотти|Италия|FW
+Деметрио Альбертини|Италия|MF
+Дидье Дешам|Франция|MF
+Лоран Блан|Франция|DF
+Марсель Десайи|Франция|DF
+Лилиан Тюрам|Франция|DF
+Патрик Виейра|Франция|MF
+Клод Макелеле|Франция|MF
+Давид Трезеге|Франция|FW
+Юрий Джоркаефф|Франция|MF
+Эмманюэль Пети|Франция|MF
+Фабьен Бартез|Франция|GK
+Робер Пирес|Франция|MF
+Давид Жинола|Франция|MF
+Карлос Вальдеррама|Колумбия|MF
+Фаусто Асприлья|Колумбия|FW
+Фредди Ринкон|Колумбия|MF
+Хуан Куадрадо|Колумбия|MF
+Хорхе Кампос|Мексика|GK
+Уго Санчес|Мексика|FW
+Рафаэль Маркес|Мексика|DF
+Куаутемок Бланко|Мексика|FW
+Луис Эрнандес|Мексика|FW
+Эктор Эррера|Мексика|MF
+Деян Станкович|Сербия|MF
+Деян Савичевич|Черногория|MF
+Предраг Миятович|Черногория|FW
+Синиша Михайлович|Сербия|DF
+Драган Стойкович|Сербия|MF
+Славиша Йоканович|Сербия|MF
+Роберт Просинечки|Хорватия|MF
+Звонимир Бобан|Хорватия|MF
+Ален Бокшич|Хорватия|FW
+Дарио Шимич|Хорватия|DF
+Сергей Ребров|Украина|FW
+Андрей Воронин|Украина|FW
+Олег Блохин|Украина|FW
+Игорь Беланов|Украина|FW
+Анатолий Демьяненко|Украина|DF
+Рюдигер Абрамчик|Германия|MF
+Юрген Клинсманн|Германия|FW
+Руди Фёллер|Германия|FW
+Юрген Колер|Германия|DF
+Андреас Бреме|Германия|DF
+Маттиас Заммер|Германия|DF
+Оливер Кан|Германия|GK
+Михаэль Баллак|Германия|MF
+Мирослав Клозе|Германия|FW
+Бернд Шустер|Германия|MF
+Томас Хесслер|Германия|MF
+Стефан Эффенберг|Германия|MF
+Христо Стоичков|Болгария|FW
+Красимир Балаков|Болгария|MF
+Эмил Костадинов|Болгария|FW
+Йордан Лечков|Болгария|MF
+Георге Попеску|Румыния|DF
+Адриан Илие|Румыния|FW
+Флорин Рэдучою|Румыния|FW
+Илие Думитреску|Румыния|FW
+Звонимир Бобан|Хорватия|MF
+Сафет Сушич|Босния и Герцеговина|MF
+Эдин Джеко|Босния и Герцеговина|FW
+Хасан Салихамиджич|Босния и Герцеговина|MF
+Джордж Веа|Либерия|FW
+Абеди Пеле|Гана|MF
+Тони Йебоа|Гана|FW
+Квадво Асамоа|Гана|MF
+Роже Милла|Камерун|FW
+Ригобер Сонг|Камерун|DF
+Патрик Мбома|Камерун|FW
+Лоран Покоу|Кот-д’Ивуар|FW
+Дидье Дрогба|Кот-д’Ивуар|FW
+Яя Туре|Кот-д’Ивуар|MF
+Махмуд Эль-Хатиб|Египет|FW
+Нванкво Махмуд Эль-Хатиб|Египет|FW
+Рашиди Йекини|Нигерия|FW
+Джей-Джей Окоча|Нигерия|MF
+Тарек Диаб|Тунис|MF
+Мохамед Абутрика|Египет|MF
+Хоссам Хассан|Египет|FW
+Рабах Маджер|Алжир|FW
+Лакдар Беллуми|Алжир|MF
+Сами Аль-Джабер|Саудовская Аравия|FW
+Маджед Абдулла|Саудовская Аравия|FW
+Хидэтоси Наката|Япония|MF
+Сюнсукэ Накамура|Япония|MF
+Кадзуйоси Миура|Япония|FW
+Пак Чи Сон|Южная Корея|MF
+Хон Мён Бо|Южная Корея|DF
+Али Даеи|Иран|FW
+Мехди Махдавикия|Иран|MF
+Тим Кэхилл|Австралия|MF
+Марк Видука|Австралия|FW
+Гарри Кьюэлл|Австралия|FW
+Дуайт Йорк|Тринидад и Тобаго|FW
+Джордж Бест|Северная Ирландия|FW
+Энцо Шифо|Бельгия|MF
+Ян Кулеманс|Бельгия|MF
+Марк Вильмотс|Бельгия|MF
+Жан-Мари Пфафф|Бельгия|GK
+Даниэль Пасарелла|Аргентина|DF
+Хавьер Савиола|Аргентина|FW
+Хуан Роман Рикельме|Аргентина|MF
+Эстебан Камбьяссо|Аргентина|MF
+Хуан Верон|Аргентина|MF
+Карлос Тевес|Аргентина|FW
+Лионель Месси|Аргентина|FW
+Криштиану Роналду|Португалия|FW
+Фернандо Торрес|Испания|FW
+Хави|Испания|MF
+Андрес Иньеста|Испания|MF
+Икер Касильяс|Испания|GK
+Карлес Пуйоль|Испания|DF
+Серхио Рамос|Испания|DF
+Рауль Гонсалес|Испания|FW
+Луис Суарес|Уругвай|FW
+Диего Симеоне|Аргентина|MF
+Эрнан Креспо|Аргентина|FW
+`.trim();
+const unique=[];const seen=new Set();for(const line of RAW.split('\n')){const [name,country,pos]=line.split('|');const key=name.toLocaleLowerCase('ru');if(!name||!country||!['GK','DF','MF','FW'].includes(pos))continue;if(seen.has(key))continue;seen.add(key);unique.push({id:unique.length+1,name,country,pos});}
+// Expand only with real, named players if the source roster has fewer than 200; no fabricated entries.
+const EXTRA=`Джонни Реп|Англия|GK
+Дино Дзофф|Италия|GK
+Раймон Копа|Франция|FW
+Жан-Пьер Папен|Франция|FW
+Бернар Лама|Франция|GK
+Биксант Лизаразю|Франция|DF
+Кенни Далглиш|Шотландия|FW
+Денис Лоу|Шотландия|FW
+Грэм Сунесс|Шотландия|MF
+Патрик Клюйверт|Нидерланды|FW
+Марко Тарделли|Италия|MF
+Антонио Кабрини|Италия|DF
+Гаэтано Ширеа|Италия|DF
+Джузеппе Синьори|Италия|FW
+Кристиан Пануччи|Италия|DF
+Роберто Манчини|Италия|FW
+Джанлука Дзамбротта|Италия|DF
+Сержиньо|Бразилия|MF
+Жилберто Силва|Бразилия|MF
+Робин ван Перси|Нидерланды|FW
+Арьен Роббен|Нидерланды|FW
+Рууд ван Нистелрой|Нидерланды|FW
+Марко Ройс|Германия|MF
+Месут Озил|Германия|MF
+Бастиан Швайнштайгер|Германия|MF
+Филипп Лам|Германия|DF
+Давид Вилья|Испания|FW
+Фернандо Йерро|Испания|DF
+Эмилио Бутрагеньо|Испания|FW
+Мичел|Испания|MF
+Гаиска Мендьета|Испания|MF
+Ривалдо|Бразилия|FW
+Жуниньо Пернамбукано|Бразилия|MF
+Адриано|Бразилия|FW
+Денилсон|Бразилия|FW
+Эмерсон|Бразилия|MF
+Джованни|Бразилия|MF
+Хуан Себастьян Верон|Аргентина|MF
+Ариэль Ортега|Аргентина|MF
+Хуан Пабло Сорин|Аргентина|DF
+Клаудио Лопес|Аргентина|FW
+Марсело Бьелса|Аргентина|MF
+Эдгар Чани|Перу|FW
+Теофило Кубильяс|Перу|MF
+Иван Уртадо|Эквадор|DF
+Алекс Агинага|Эквадор|MF
+Эннер Валенсия|Эквадор|FW
+Карлос Вальдеррама|Колумбия|MF
+Фредди Гуарин|Колумбия|MF
+Дидье Зокора|Кот-д’Ивуар|MF
+Сейду Кейта|Мали|MF
+Бенни Маккарти|ЮАР|FW
+Стивен Пиенаар|ЮАР|MF
+Майкл Эссьен|Гана|MF
+Сунь Цзихай|Китай|DF
+`.trim();
+for(const line of EXTRA.split('\n')){if(unique.length>=200)break;const [name,country,pos]=line.split('|');const key=name.toLocaleLowerCase('ru');if(name&&country&&['GK','DF','MF','FW'].includes(pos)&&!seen.has(key)){seen.add(key);unique.push({id:unique.length+1,name,country,pos});}}
+if(unique.length>200)unique.length=200;
+if(unique.length<200)throw new Error('В ростере должно быть ровно 200 уникальных игроков, сейчас: '+unique.length);
+// Rebalance the fixed 200-slot album: add notable keepers and defenders instead of overloading forwards.
+const roleBoost=[
+ ['Тони Шумахер','Германия','GK'],['Йенс Леманн','Германия','GK'],['Давид Симэн','Англия','GK'],['Андони Субисаррета','Испания','GK'],['Дида','Бразилия','GK'],['Жулио Сезар','Бразилия','GK'],['Рикардо Самора','Испания','GK'],['Убальдо Фильол','Аргентина','GK'],['Амадео Каррисо','Аргентина','GK'],['Берт Траутманн','Германия','GK'],
+ ['Карлес Пуйоль','Испания','DF'],['Серхио Рамос','Испания','DF'],['Филипп Лам','Германия','DF'],['Тони Адамс','Англия','DF'],['Рио Фердинанд','Англия','DF'],['Сол Кэмпбелл','Англия','DF'],['Роберто Айяла','Аргентина','DF'],['Иван Кордоба','Колумбия','DF'],['Джон Терри','Англия','DF'],['Рикардо Карвалью','Португалия','DF'],['Гаэтано Ширеа','Италия','DF'],['Антонио Кабрини','Италия','DF'],['Джузеппе Бергоми','Италия','DF'],['Биксант Лизаразю','Франция','DF']
+];
+const boostNames=new Set(roleBoost.map(x=>x[0].toLocaleLowerCase('ru')));
+let removeNeeded=roleBoost.filter(([name])=>!unique.some(p=>p.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'))).length;
+for(let i=unique.length-1;i>=0&&removeNeeded>0;i--){const p=unique[i];if(p.pos==='FW'&&!boostNames.has(p.name.toLocaleLowerCase('ru'))&&!['Пеле','Роналдо','Ромарио','Диего Марадона','Йохан Кройф','Эйсебио','Роберто Баджо','Тьерри Анри','Габриэль Батистута','Джордж Веа',"Самюэль Это'о",'Джей-Джей Окоча','Андрей Шевченко','Рауль','Алессандро Дель Пьеро'].includes(p.name)){unique.splice(i,1);removeNeeded--;}}
+for(const [name,country,pos] of roleBoost){if(!unique.some(p=>p.name.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru')))unique.push({id:0,name,country,pos});}
+if(unique.length!==200)throw new Error('Ошибка балансировки состава: '+unique.length+' футболистов.');
+unique.forEach((p,i)=>p.id=i+1);
+const legendaryNames=new Set(['Пеле','Диего Марадона','Йохан Кройф','Франц Беккенбауэр','Эйсебио','Мишель Платини','Зико','Роналдо','Зинедин Зидан','Роналдиньо','Паоло Мальдини','Марко ван Бастен','Роберто Баджо']);
+const goldNames=new Set(['Ривалдо','Ромарио','Тьерри Анри','Деннис Бергкамп','Дэвид Бекхэм','Луиш Фигу','Эрик Кантона','Христо Стоичков','Георге Хаджи','Давор Шукер','Джордж Веа','Самюэль Это\'о','Джей-Джей Окоча','Павел Недвед','Андрей Шевченко','Роберто Карлос','Кафу','Фабио Каннаваро','Алессандро Неста','Франко Барези','Лотар Маттеус','Гарринча','Сократес','Фалькао','Рууд Гуллит','Роберто Карлос']);
+const rarityNames=['Обычная','Серебряная','Золотая','Легендарная'], rarityClass=['common','silver','gold','legendary'],posNames={GK:'Вратарь',DF:'Защитник',MF:'Полузащитник',FW:'Нападающий'};
+const palette=['#b44b3d','#426d8a','#557b4d','#a17a3e','#6d598c','#367b78','#9b536b','#6d777e'];
+const players=unique.map((p,i)=>{const rarity=legendaryNames.has(p.name)?3:goldNames.has(p.name)?2:(i%4===0||i%7===0)?1:0;const seed=(i*37+11)%30;const rating=Math.min(99,Math.max(64,rarity===3?94+seed%6:rarity===2?87+seed%8:rarity===1?78+seed%10:68+seed%15));const base={GK:rating-8,DF:rating-5,MF:rating-2,FW:rating}[p.pos];const stats={shoot:Math.max(42,Math.min(99,base+(p.pos==='FW'?9:-4)+(i*7%13)-6)),def:Math.max(40,Math.min(99,base+(p.pos==='DF'?12:p.pos==='GK'?8:-8)+(i*5%13)-6)),speed:Math.max(45,Math.min(99,base+(i*11%17)-8)),tech:Math.max(45,Math.min(99,base+(p.pos==='MF'?8:0)+(i*3%15)-7)),pass:Math.max(42,Math.min(99,base+(p.pos==='MF'?9:0)+(i*13%17)-8)),power:Math.max(45,Math.min(99,base+(p.pos==='DF'?7:0)+(i*9%15)-7))};return {...p,rarity,rating,stats,shirt:palette[i%palette.length]};});
+const KEY='kiosk98_save_v3',BACKUP='kiosk98_backup_v3';let state,tab='shop',pending=[],revealIndex=0,activePack=null,toastTimer=0,ctx=null,musicTimer=null,musicOn=false,sfxOn=true,volume=.25,flipIndex=null;
+const $=id=>document.getElementById(id);const today=()=>new Date().toLocaleDateString('sv-SE');const fresh=()=>({version:4,coins:35,owned:{},opened:0,days:1,lastDaily:'',lastSeen:today(),history:[],claimed:[],settings:{music:false,sfx:true,volume:.25},totalCards:0,difficulty:'medium',earnedAchievements:[],pendingPack:[],pendingKind:'',packPhase:'idle',revealIndex:0,soldCount:0});
+function validState(x){if(!x||typeof x!=='object'||![3,4].includes(x.version)||!Number.isInteger(x.coins)||x.coins<0||x.coins>1e7||!Number.isInteger(x.days)||x.days<1||x.days>100000||!x.owned||typeof x.owned!=='object'||Array.isArray(x.owned)||!Array.isArray(x.history)||x.history.length>100||!Array.isArray(x.claimed)||!x.settings||typeof x.settings!=='object')return false;for(const [k,v] of Object.entries(x.owned)){if(!/^([1-9]\d*)$/.test(k)||+k>1000||!Number.isInteger(v)||v<0||v>10000)return false;}const allowed=['first','ten','quarter','half','almost','all'];if(x.claimed.some(v=>!allowed.includes(v))||new Set(x.claimed).size!==x.claimed.length)return false;if(x.history.some(h=>!h||typeof h.label!=='string'||typeof h.date!=='string'||!Array.isArray(h.names)||h.names.length!==5||h.names.some(n=>typeof n!=='string')))return false;if(typeof x.lastDaily!=='string'||typeof x.lastSeen!=='string')return false;return true;}
+function load(){let s=null;for(const k of [KEY,BACKUP]){try{const x=JSON.parse(localStorage.getItem(k)||'null');if(validState(x)){s=x;break;}}catch(e){}}state=s?{...fresh(),...s,settings:{...fresh().settings,...s.settings}}:fresh();if(state.lastSeen!==today()){state.days=Math.max(1,state.days+1);state.lastSeen=today();}musicOn=false;state.settings.music=false;sfxOn=state.settings.sfx!==false;volume=Number.isFinite(state.settings.volume)?Math.max(0,Math.min(1,state.settings.volume)):.25;save(false);}
+function save(notifyError=true){try{const raw=JSON.stringify(state);localStorage.setItem(BACKUP,raw);localStorage.setItem(KEY,raw);hud();}catch(e){if(notifyError)toast('Не удалось сохранить: возможно, память браузера заполнена. Экспортируйте резервную копию.');}}
+function hud(){ $('money').textContent='💰 '+state.coins.toLocaleString('ru-RU');$('owned').textContent='📒 '+Object.values(state.owned).filter(n=>n>0).length+'/'+players.length;$('day').textContent='☀ День '+state.days;}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2800);}
+function totalOwned(){return Object.values(state.owned).reduce((a,b)=>a+b,0)}function uniqueOwned(){return Object.values(state.owned).filter(n=>n>0).length}function countDupes(){return Object.values(state.owned).reduce((a,n)=>a+Math.max(0,n-1),0)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function art(p){const hair=['#382c25','#49372c','#242522','#72553b'][p.id%4],skin=['#d9aa82','#bd805e','#e0b995','#9e654a'][p.id%4];return `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M9 120Q11 72 33 67L67 67Q89 73 91 120Z" fill="${p.shirt}" stroke="#27372e" stroke-width="3"/><path d="M35 69L50 87L65 69" fill="#eee3c7"/><path d="M26 41Q25 12 50 12Q76 12 74 43L68 62Q62 76 50 76Q37 76 31 62Z" fill="${skin}" stroke="#533c30" stroke-width="2"/><path d="M26 42Q17 5 51 5Q83 6 75 43L68 29Q49 36 29 30Z" fill="${hair}"/><path d="M37 47h6m14 0h6M42 60q8 6 16 0" stroke="#49372c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M14 92L4 120M86 92L96 120" stroke="#eee3c7" stroke-width="6"/></svg>`;}
+function cardHTML(id,small=false,forceBack=false){const p=players[id-1],qty=state.owned[id]||0;const st=p.stats;return `<div class="card ${rarityClass[p.rarity]} ${p.rarity===3?'rare-flash':''}" data-card="${id}"><div class="card-inner"><div class="face front"><div class="card-no"><span>К98 · №${String(id).padStart(3,'0')}</span><span class="rarity-label">${rarityNames[p.rarity]}</span></div><div class="portrait" style="--shirt:${p.shirt}"><span class="ovr">${p.rating}</span>${art(p)}</div><div class="player-name">${esc(p.name)}</div><div class="player-meta">${esc(p.country)} · ${posNames[p.pos]}</div></div><div class="face back"><div class="card-no"><span>КИОСК 98</span><span>${p.rating} OVR</span></div><h4>${esc(p.name)}</h4>${[['Удар',st.shoot],['Защита',st.def],['Скорость',st.speed],['Техника',st.tech],['Пас',st.pass],['Сила',st.power]].map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}</b></div><div class="mini-bar"><i style="width:${v}%"></i></div>`).join('')}<div class="player-meta" style="margin-top:auto">${rarityNames[p.rarity]} · игровая оценка</div></div></div>${qty>1?`<span class="dupe">×${qty}</span>`:''}</div>`;}
+function flipCard(el){if(!el)return;el.classList.toggle('flipped');sfx(520,.07);}
+function nav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function render(){nav();hud();const m=$('main');if(tab==='shop')m.innerHTML=shopView();if(tab==='album')m.innerHTML=albumView();if(tab==='duplicates')m.innerHTML=duplicatesView();if(tab==='earn')m.innerHTML=earnView();}
+function shopView(){const pct=Math.floor(uniqueOwned()/players.length*100);return `<div class="section-head"><div><h2>🏪 Киоск у стадиона</h2><div class="muted">Свежие пакетики, старые футбольные легенды. В каждом — пять карточек.</div></div><span class="badge">Коллекция ${pct}%</span></div><div class="pack-layout"><div class="pack-show"><div class="pack-art ${activePack?'tearing':''}"><small>СЕРИЯ · 1998</small><strong>ФУТБОЛЬНЫЕ<br>ЛЕГЕНДЫ</strong><div class="ballbig">⚽</div><small>5 КАРТОЧЕК ВНУТРИ</small></div></div><div class="pack-info"><div class="offer"><h3>Обычный пакетик</h3><p>Пять случайных футболистов из всей коллекции. Шанс легендарной карточки — 2% на слот.</p><div class="price">8 монет</div><button class="primary" data-act="buy" data-kind="standard">Купить пакетик · 8 🪙</button></div><div class="offer"><h3>Премиум-пакетик</h3><p>Повышенные шансы на серебро, золото и легендарные карточки.</p><div class="price">20 монет</div><button class="primary" data-act="buy" data-kind="premium">Купить премиум · 20 🪙</button></div><div class="muted">Вероятности на каждую карточку: обычная 65%, серебряная 24%, золотая 9%, легендарная 2%. Премиум: 40%, 35%, 20%, 5%.</div></div></div><div class="statsgrid"><div class="stat"><b>${uniqueOwned()}/${players.length}</b><span>Разных футболистов</span></div><div class="stat"><b>${totalOwned()}</b><span>Всего карточек</span></div><div class="stat"><b>${countDupes()}</b><span>Дубликатов</span></div></div>${activePack?packRevealView():`<div class="offer"><h3>История распаковок</h3>${state.history.length?`<div class="list">${state.history.slice(0,5).map(h=>`<div class="rowitem"><div><b>${esc(h.label)}</b><small>${esc(h.date)} · ${h.names.map(esc).join(', ')}</small></div><span class="badge">5 карт.</span></div>`).join('')}</div>`:'<p>Пока пакетики не открывались. Первая распаковка ждёт тебя!</p>'}</div>`}`;}
+function packRevealView(){const id=pending[revealIndex];return `<div class="pack-results"><div class="section-head"><div><h2>${revealIndex<5?'🎉 Распаковка пакетика':'Пакетик открыт!'}</h2><div class="muted">${revealIndex<5?`Карточка ${revealIndex+1} из 5 · нажми на неё, чтобы перевернуть`:'Все пять карточек добавлены в альбом.'}</div></div></div>${revealIndex<5?`<div class="reveal-card">${cardHTML(id)}</div><div class="reveal-controls"><button class="ghost" data-act="flip-reveal">Перевернуть карточку</button><button class="primary" data-act="next-reveal">${revealIndex===4?'Показать все карточки':'Следующая карточка →'}</button></div>`:`<div class="album-grid">${pending.map(x=>cardHTML(x)).join('')}</div><div class="reveal-controls"><button class="primary" data-act="finish-pack">В альбом</button></div>`}</div>`;}
+function weighted(kind){const r=Math.random();if(kind==='premium')return r<.05?3:r<.25?2:r<.60?1:0;return r<.02?3:r<.11?2:r<.35?1:0;}
+function pickCard(kind){const tier=weighted(kind);let pool=players.filter(p=>p.rarity===tier);if(!pool.length)pool=players;return pool[Math.floor(Math.random()*pool.length)].id;}
+function buyPack(kind){const cost=kind==='premium'?20:8;if(activePack){toast('Сначала заверши текущую распаковку.');return;}if(state.coins<cost){toast('Недостаточно монет. Загляни в раздел «Монеты».');return;}if(!confirm(`Купить ${kind==='premium'?'премиум-':'обычный '}пакетик за ${cost} монет?`))return;state.coins-=cost;pending=Array.from({length:5},()=>pickCard(kind));pending.forEach(id=>state.owned[id]=(state.owned[id]||0)+1);state.opened++;state.totalCards+=5;activePack=true;revealIndex=0;state.history.unshift({label:kind==='premium'?'Премиум-пакетик':'Обычный пакетик',date:new Date().toLocaleString('ru-RU'),names:pending.map(id=>players[id-1].name)});state.history=state.history.slice(0,20);save();sfx(220,.18);render();}
+function finishPack(){activePack=null;pending=[];revealIndex=0;render();toast('Карточки отправлены в альбом. Удачной охоты за легендами!');}
+function albumView(){return `<div class="section-head"><div><h2>📒 Альбом футболистов</h2><div class="muted">${uniqueOwned()} из ${players.length} мест заполнено · ${Math.round(uniqueOwned()/players.length*100)}% коллекции</div></div><span class="badge">${countDupes()} дубликатов</span></div><div class="progress"><i style="width:${uniqueOwned()/players.length*100}%"></i></div><div class="filters"><input id="search" type="search" placeholder="Поиск футболиста…"><select id="country"><option value="">Все страны</option>${[...new Set(players.map(p=>p.country))].sort((a,b)=>a.localeCompare(b,'ru')).map(c=>`<option>${esc(c)}</option>`).join('')}</select><select id="position"><option value="">Все позиции</option>${Object.entries(posNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="rarity"><option value="">Вся редкость</option>${rarityNames.map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select><select id="sort"><option value="number">По номеру</option><option value="rating">По рейтингу</option><option value="name">По имени</option></select></div><div class="muted" id="album-count"></div><div class="album-grid" id="album-grid">${albumCards(players)}</div>`;}
+function albumCards(list){return list.map(p=>state.owned[p.id]?cardHTML(p.id):`<div class="empty-card"><div><div style="font-size:30px">🔒</div><b>№${String(p.id).padStart(3,'0')}</b><div class="muted">Не найден</div><small>Карточка ещё не найдена</small></div></div>`).join('');}
+function updateAlbum(){const q=$('search').value.trim().toLocaleLowerCase('ru'),c=$('country').value,pos=$('position').value,r=$('rarity').value,sort=$('sort').value;let list=players.filter(p=>(!q||p.name.toLocaleLowerCase('ru').includes(q))&&(!c||p.country===c)&&(!pos||p.pos===pos)&&(!r||p.rarity===+r));list.sort((a,b)=>sort==='rating'?b.rating-a.rating:sort==='name'?a.name.localeCompare(b.name,'ru'):a.id-b.id);$('album-grid').innerHTML=albumCards(list);$('album-count').textContent=`Показано ${list.length} футболистов · найдено ${list.filter(p=>state.owned[p.id]).length}`;}
+function duplicatesView(){const list=players.filter(p=>(state.owned[p.id]||0)>1);return `<div class="section-head"><div><h2>♻ Дубликаты</h2><div class="muted">Первый экземпляр каждого футболиста защищён. Продаются только повторные карточки.</div></div><span class="badge">${countDupes()} шт.</span></div>${list.length?`<div class="list">${list.map(p=>`<div class="rowitem"><div><b>${esc(p.name)}</b><small>${rarityNames[p.rarity]} · ${esc(p.country)} · всего ${state.owned[p.id]} шт.</small></div><div style="display:flex;align-items:center;gap:7px"><b>+${saleValue(p)} 🪙</b><button data-act="sell-one" data-id="${p.id}">Продать 1</button></div></div>`).join('')}</div><div class="reveal-controls"><button class="primary" data-act="sell-all">Продать все дубликаты · +${list.reduce((a,p)=>a+(state.owned[p.id]-1)*saleValue(p),0)} 🪙</button></div>`:`<div class="empty-card" style="min-height:170px"><div><div style="font-size:34px">✨</div><b>Дубликатов пока нет</b><div class="muted">Открывай пакетики — повторы можно обменять на монеты.</div></div></div>`}`;}
+function saleValue(p){return [2,4,7,12][p.rarity];}
+function sellOne(id){if(!Number.isInteger(id)||!players[id-1]||(state.owned[id]||0)<=1){toast('Последнюю карточку продавать нельзя.');return;}state.owned[id]--;state.coins+=saleValue(players[id-1]);save();render();toast('Дубликат продан.');}
+function sellAll(){let gained=0;for(const p of players){const n=state.owned[p.id]||0;if(n>1){gained+=(n-1)*saleValue(p);state.owned[p.id]=1;}}if(!gained){toast('Нет дубликатов для продажи.');return;}state.coins+=gained;save();render();toast(`Продано дубликатов на ${gained} монет.`);}
+function milestones(){const defs=[{id:'first',n:1,reward:10,title:'Первая карточка'},{id:'ten',n:10,reward:20,title:'Первые десять'},{id:'quarter',n:50,reward:50,title:'Четверть альбома'},{id:'half',n:100,reward:100,title:'Половина пути'},{id:'almost',n:150,reward:150,title:'Большая коллекция'},{id:'all',n:200,reward:300,title:'Полный альбом'}];return defs.map(d=>({...d,done:uniqueOwned()>=d.n,claimed:state.claimed.includes(d.id)}));}
+function earnView(){const ms=milestones();return `<div class="section-head"><div><h2>🪙 Монетная касса</h2><div class="muted">Монеты выдаются за коллекционирование и ежедневные возвращения.</div></div><span class="badge">Баланс: ${state.coins}</span></div><div class="offer"><h3>☀ Ежедневный бонус</h3><p>Один раз в календарный день. Заходи регулярно, чтобы пополнять запас на пакетики.</p><div class="price">+10 монет</div><button class="primary" data-act="daily" ${state.lastDaily===today()?'disabled':''}>${state.lastDaily===today()?'Сегодня уже получено':'Забрать ежедневный бонус'}</button></div><h3 style="color:#f2e3c3;margin:20px 0 8px">Награды за альбом</h3><div class="list">${ms.map(d=>`<div class="rowitem"><div><b>${d.done?'🏅':'🔒'} ${d.title}</b><small>${d.n} разных карточек · награда ${d.reward} монет</small></div><button data-act="milestone" data-id="${d.id}" ${!d.done||d.claimed?'disabled':''}>${d.claimed?'Получено':d.done?'Забрать':'В процессе'}</button></div>`).join('')}</div><p class="muted" style="margin-top:12px">Нет бесконечных кнопок заработка: ежедневный бонус ограничен одним получением в день, награды за альбом — одноразовые, а продажа возможна только для дубликатов.</p>`;}
+function claimDaily(){if(state.lastDaily===today()){toast('Ежедневный бонус уже получен.');return;}state.coins+=10;state.lastDaily=today();save();render();toast('+10 монет. До встречи завтра!');}
+function claimMilestone(id){const m=milestones().find(x=>x.id===id);if(!m||!m.done||m.claimed)return;state.coins+=m.reward;state.claimed.push(id);save();render();toast(`Награда получена: +${m.reward} монет.`);}
+function showModal(html){$('modalbox').innerHTML=html;$('modal').classList.remove('hidden');}function closeModal(){$('modal').classList.add('hidden');}
+function exportSave(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kiosk98-save.json';a.click();URL.revokeObjectURL(url);toast('Файл сохранения подготовлен.');}
+function importSave(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!validState(x))throw new Error('Файл не прошёл проверку структуры или содержит недопустимые значения.');if(!confirm('Импорт заменит текущий прогресс. Перед заменой текущая игра сохранена в резервной копии браузера. Продолжить?'))return;state={...fresh(),...x,settings:{...fresh().settings,...x.settings}};initGrandState();pending=Array.isArray(state.pendingPack)?state.pendingPack.slice():[];activePack=pending.length===5;revealIndex=Math.max(0,Math.min(5,Number.isInteger(state.revealIndex)?state.revealIndex:0));state.packPhase=activePack?'reveal':'idle';if(!activePack){pending=[];state.pendingPack=[];state.pendingKind='';state.revealIndex=0;}save();closeModal();render();toast('Сохранение успешно импортировано.');}catch(e){toast('Ошибка импорта: '+e.message);}};reader.onerror=()=>toast('Не удалось прочитать файл.');reader.readAsText(file);}
+function audio(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}if(ctx.state==='suspended')ctx.resume();return ctx;}
+function sfx(freq=440,dur=.1){if(!sfxOn)return;const a=audio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,a.currentTime);g.gain.setValueAtTime(volume*.14,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur);}catch(e){}}
+function startMusic(){const a=audio();if(!a)return;musicOn=true;state.settings.music=true;save();if(musicTimer)clearInterval(musicTimer);const notes=[196,247,294,247,220,262,330,294,196,247,294,370,330,294,247,220];let step=0;const play=()=>{if(!musicOn||!ctx)return;const t=ctx.currentTime,base=notes[step++%notes.length];[[base,0,.36],[base*1.25,.18,.18],[base*1.5,.36,.25]].forEach(([f,d,l])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(volume*.045,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+l);o.connect(g);g.connect(ctx.destination);o.start(t+d);o.stop(t+d+l+.02);});};play();musicTimer=setInterval(play,560);}
+function stopMusic(){musicOn=false;state.settings.music=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;save();}
+function settingsModal(){showModal(`<h3>⚙ Настройки и сохранение</h3><div class="setting"><label><input id="sfx-toggle" type="checkbox" ${sfxOn?'checked':''}> Звуковые эффекты</label><label><input id="music-toggle" type="checkbox" ${musicOn?'checked':''}> Фоновая оригинальная мелодия</label><label>Громкость <span id="volval">${Math.round(volume*100)}%</span><input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label></div><div class="modal-actions" style="justify-content:flex-start;margin-top:14px"><button data-act="export">Экспорт сохранения</button><button data-act="import-pick">Импорт JSON</button><input id="import-file" type="file" accept="application/json,.json" class="hidden"></div><p class="muted">Игра автоматически сохраняется в памяти этого браузера. Вторая локальная копия используется как резервная. Для переноса между устройствами используй экспорт/импорт.</p><div class="modal-actions"><button class="ghost" data-act="close-modal">Закрыть</button><button class="danger" data-act="reset">Сбросить игру</button></div>`);}
+function resetGame(){if(!confirm('Точно начать заново? Сначала экспортируй сохранение, если хочешь его оставить.'))return;state=fresh();initGrandState();activePack=null;pending=[];revealIndex=0;stopMusic();save();closeModal();render();toast('Новая коллекция началась!');}
+document.addEventListener('click',e=>{const navBtn=e.target.closest('[data-tab]');if(navBtn){if(activePack&&navBtn.dataset.tab!=='shop'){toast('Сначала закончи распаковку пакетика.');return;}tab=navBtn.dataset.tab;render();sfx(420,.06);return;}const card=e.target.closest('.card');if(card&&!e.target.closest('button')){flipCard(card);return;}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='buy')buyPack(b.dataset.kind);if(a==='flip-reveal'){const c=document.querySelector('.reveal-card .card');flipCard(c);}if(a==='next-reveal'){revealIndex++;render();sfx(pending[revealIndex-1]&&players[pending[revealIndex-1]-1].rarity>=2?880:560,.12);}if(a==='finish-pack')finishPack();if(a==='sell-one')sellOne(+b.dataset.id);if(a==='sell-all'){if(confirm('Продать все повторные карточки? Первые экземпляры останутся в альбоме.'))sellAll();}if(a==='daily')claimDaily();if(a==='milestone')claimMilestone(b.dataset.id);if(a==='settings')settingsModal();if(a==='close-modal')closeModal();if(a==='export')exportSave();if(a==='import-pick')$('import-file').click();if(a==='reset')resetGame();});
+$('nav').addEventListener('click',()=>{});$('main').addEventListener('input',e=>{if(['search','country','position','rarity','sort'].includes(e.target.id))updateAlbum();if(['ency-search','ency-era','ency-pos'].includes(e.target.id))updateEncyclopedia();});$('main').addEventListener('change',e=>{if(['search','country','position','rarity','sort'].includes(e.target.id))updateAlbum();if(['ency-search','ency-era','ency-pos'].includes(e.target.id))updateEncyclopedia();});$('modal').addEventListener('change',e=>{if(e.target.id==='sfx-toggle'){sfxOn=e.target.checked;state.settings.sfx=sfxOn;save();}if(e.target.id==='music-toggle'){e.target.checked?startMusic():stopMusic();}if(e.target.id==='volume'){volume=+e.target.value;state.settings.volume=volume;$('volval').textContent=Math.round(volume*100)+'%';save();}});$('modal').addEventListener('change',e=>{if(e.target.id==='import-file')importSave(e.target.files[0]);});
+// Add the settings entry without cluttering the four primary navigation destinations.
+const gear=document.createElement('button');gear.className='ghost';gear.textContent='⚙ Настройки';gear.style.cssText='position:fixed;right:12px;bottom:12px;z-index:10;box-shadow:0 5px 18px #0006';gear.addEventListener('click',settingsModal);document.body.appendChild(gear);
+
+// Version 4 state migration: keeps existing v3 collections and adds difficulty, medals and pack recovery.
+const oldValidState=validState;
+validState=function(x){
+ if(!x||typeof x!=='object'||![3,4].includes(x.version))return false;
+ const y={...x,version:3};
+ if(!oldValidState(y))return false;
+ if(x.difficulty!==undefined&&!['easy','medium','hardcore'].includes(x.difficulty))return false;
+ if(x.earnedAchievements!==undefined&&(!Array.isArray(x.earnedAchievements)||x.earnedAchievements.length>100||x.earnedAchievements.some(v=>typeof v!=='string')))return false;
+ if(x.pendingPack!==undefined&&(!Array.isArray(x.pendingPack)||x.pendingPack.length>5||x.pendingPack.some(v=>!Number.isInteger(v)||v<1||v>players.length)))return false;
+ if(x.revealIndex!==undefined&&(!Number.isInteger(x.revealIndex)||x.revealIndex<0||x.revealIndex>5))return false;
+ return true;
+};
+const baseLoad=load;
+load=function(){baseLoad();state.version=4;state.difficulty=['easy','medium','hardcore'].includes(state.difficulty)?state.difficulty:'medium';state.earnedAchievements=Array.isArray(state.earnedAchievements)?state.earnedAchievements:[];state.pendingPack=Array.isArray(state.pendingPack)?state.pendingPack:[];state.pendingKind=typeof state.pendingKind==='string'?state.pendingKind:'';state.packPhase=state.pendingPack.length?'reveal':'idle';state.revealIndex=Number.isInteger(state.revealIndex)?Math.max(0,Math.min(5,state.revealIndex)):0;pending=state.pendingPack.slice();activePack=pending.length===5;revealIndex=state.revealIndex;};
+const DIFFICULTY={easy:{label:'Лёгкий',pack:7,premium:17,anniversary:22,rare:29,daily:15,weights:{standard:[.57,.26,.13,.04],premium:[.30,.36,.25,.09],anniversary:[.25,.36,.28,.11],rare:[.12,.28,.38,.22]}},medium:{label:'Средний',pack:8,premium:20,anniversary:26,rare:34,daily:10,weights:{standard:[.65,.24,.09,.02],premium:[.40,.35,.20,.05],anniversary:[.32,.36,.23,.09],rare:[.18,.30,.34,.18]}},hardcore:{label:'Хардкор',pack:11,premium:25,anniversary:32,rare:42,daily:6,weights:{standard:[.73,.19,.07,.01],premium:[.48,.32,.16,.04],anniversary:[.40,.34,.20,.06],rare:[.25,.32,.30,.13]}}};
+const PACKS={standard:{name:'Классический',sub:'Пять карточек из основной серии'},premium:{name:'Премиум',sub:'Повышенный шанс на золото и легенд'},anniversary:{name:'Юбилейный · 25 лет',sub:'Особая серия с повышенной долей звёзд'},rare:{name:'Редкий выпуск',sub:'Гарантированная золотая или легендарная карточка'}};
+const ACHIEVEMENTS=[
+ {id:'debut',icon:'🎟️',title:'Первый билет',desc:'Открой первый пакетик',test:()=>state.opened>=1,reward:12},
+ {id:'fivepacks',icon:'📦',title:'Коллекционер',desc:'Открой 5 пакетиков',test:()=>state.opened>=5,reward:20},
+ {id:'twentyfive',icon:'🗂️',title:'Архивариус',desc:'Собери 25 разных футболистов',test:()=>uniqueOwned()>=25,reward:35},
+ {id:'goalkeepers',icon:'🧤',title:'Последний рубеж',desc:'Найди 10 вратарей',test:()=>players.filter(p=>p.pos==='GK'&&state.owned[p.id]).length>=10,reward:30},
+ {id:'defenders',icon:'🛡️',title:'Стена',desc:'Найди 25 защитников',test:()=>players.filter(p=>p.pos==='DF'&&state.owned[p.id]).length>=25,reward:35},
+ {id:'midfield',icon:'🎯',title:'Мотор команды',desc:'Найди 40 полузащитников',test:()=>players.filter(p=>p.pos==='MF'&&state.owned[p.id]).length>=40,reward:45},
+ {id:'attackers',icon:'⚽',title:'Голеадор',desc:'Найди 45 нападающих',test:()=>players.filter(p=>p.pos==='FW'&&state.owned[p.id]).length>=45,reward:45},
+ {id:'golden',icon:'✨',title:'Золотая охота',desc:'Найди 10 золотых или легендарных карточек',test:()=>players.filter(p=>p.rarity>=2&&state.owned[p.id]).length>=10,reward:55},
+ {id:'duplicates',icon:'♻️',title:'Вторичная жизнь',desc:'Продай 10 дубликатов',test:()=>state.soldCount>=10,reward:30},
+ {id:'complete',icon:'🏆',title:'Полный альбом',desc:'Заполни все места текущего выпуска',test:()=>uniqueOwned()===players.length,reward:300}
+];
+function difficulty(){return DIFFICULTY[state.difficulty]||DIFFICULTY.medium;}
+function awardAchievements(){let got=[];for(const a of ACHIEVEMENTS){if(!state.earnedAchievements.includes(a.id)&&a.test()){state.earnedAchievements.push(a.id);state.coins+=a.reward;got.push(a);}}if(got.length){save();setTimeout(()=>toast('Достижение: '+got.map(x=>x.title).join(', ')+' · награда получена'),180);}}
+function setDifficulty(mode){if(activePack){toast('Сначала закончи распаковку.');return;}if(!DIFFICULTY[mode]||mode===state.difficulty)return;state.difficulty=mode;save();render();toast('Уровень сложности: '+difficulty().label);}
+function packCost(kind){const d=difficulty();return kind==='premium'?d.premium:kind==='anniversary'?d.anniversary:kind==='rare'?d.rare:d.pack;}
+function weighted(kind){const w=difficulty().weights[kind]||difficulty().weights.standard;const r=Math.random();let acc=0;for(let i=3;i>=0;i--){acc+=w[i];if(r<acc)return i;}return 0;}
+function pickCard(kind,slot=0){let tier=weighted(kind);if(kind==='rare'&&slot===0)tier=Math.max(2,tier);let pool=players.filter(p=>p.rarity===tier);
+ if(kind==='anniversary'){const themed=pool.filter(p=>p.id%5===0||p.id%7===0);if(themed.length)pool=themed;}
+ if(!pool.length)pool=players.filter(p=>p.rarity===tier);if(!pool.length)pool=players;return pool[Math.floor(Math.random()*pool.length)].id;}
+function buyPack(kind){if(!PACKS[kind])return;if(activePack){toast('Сначала закончи текущую распаковку.');return;}const cost=packCost(kind);if(state.coins<cost){toast('Не хватает монет.');return;}if(!confirm(`Открыть «${PACKS[kind].name}» за ${cost} монет?`))return;
+ state.coins-=cost;pending=Array.from({length:5},(_,i)=>pickCard(kind,i));pending.forEach(id=>state.owned[id]=(state.owned[id]||0)+1);state.opened++;state.totalCards+=5;activePack=true;revealIndex=0;state.pendingPack=pending.slice();state.pendingKind=kind;state.packPhase='zip';state.revealIndex=0;
+ state.history.unshift({label:PACKS[kind].name,date:new Date().toLocaleString('ru-RU'),names:pending.map(id=>players[id-1].name)});state.history=state.history.slice(0,30);save();awardAchievements();sfx(165,.12);render();
+ window.clearTimeout(window.__kioskZipTimer);window.__kioskZipTimer=window.setTimeout(()=>{if(!activePack||state.packPhase!=='zip')return;state.packPhase='reveal';save();render();const rare=pending.some(id=>players[id-1].rarity>=2);if(rare)rareSfx();else sfx(460,.16);},1050);
+}
+function finishPack(){if(!activePack||pending.length!==5)return;activePack=null;pending=[];revealIndex=0;state.pendingPack=[];state.pendingKind='';state.packPhase='idle';state.revealIndex=0;save();awardAchievements();render();toast('Карточки в альбоме.');}
+function packRevealView(){if(state.packPhase==='zip')return `<div class="pack-results"><div class="pack-open-stage"><div><div class="zip-icon">📦</div><h2>Пакетик раскрывается…</h2><p class="muted">Разрываем шов и достаём карточки</p></div></div></div>`;const id=pending[revealIndex];return `<div class="pack-results"><div class="section-head"><div><h2>${revealIndex<5?'Найденная карточка':'Пакетик открыт'}</h2><div class="muted">${revealIndex<5?`Карточка ${revealIndex+1} / 5`:'Все пять находок'}</div></div><span class="badge">${PACKS[state.pendingKind]?.name||'Серия'}</span></div>${revealIndex<5?`<div class="reveal-card ${players[id-1].rarity>=2?'rare-flash':''}">${cardHTML(id)}</div><div class="reveal-controls"><button class="ghost" data-act="flip-reveal">Перевернуть</button><button class="primary" data-act="next-reveal">${revealIndex===4?'Показать комплект':'Следующая →'}</button></div>`:`<div class="album-grid">${pending.map(x=>cardHTML(x)).join('')}</div><div class="reveal-controls"><button class="primary" data-act="finish-pack">В альбом</button></div>`}</div>`;}
+function shopView(){const pct=Math.floor(uniqueOwned()/players.length*100),d=difficulty();return `<div class="section-head"><div><h2>Киоск</h2><div class="muted">Пять карточек в каждом пакетике</div></div><span class="badge">${pct}% альбома</span></div><div class="offer"><b>Сложность</b><div class="filters">${Object.entries(DIFFICULTY).map(([k,v])=>`<button class="${state.difficulty===k?'primary':'ghost'}" data-act="difficulty" data-mode="${k}">${v.label}</button>`).join('')}</div><div class="muted">${d.label}: пакетики ${d.pack}–${d.rare} монет · ежедневный бонус ${d.daily}</div></div><div class="pack-layout"><div class="pack-show"><div class="pack-art ${state.packPhase==='zip'?'tearing':''}"><small>КОЛЛЕКЦИОННАЯ СЕРИЯ</small><strong>ФУТБОЛЬНЫЕ<br>ЛЕГЕНДЫ</strong><div class="ballbig">⚽</div><small>5 КАРТОЧЕК</small></div></div><div class="pack-info">${Object.entries(PACKS).map(([k,v])=>`<div class="offer"><h3>${v.name}</h3><p>${v.sub}</p><div class="price">${packCost(k)} монет</div><button class="primary" data-act="buy" data-kind="${k}" ${activePack?'disabled':''}>Открыть пакетик</button></div>`).join('')}</div></div><div class="statsgrid"><div class="stat"><b>${uniqueOwned()}/${players.length}</b><span>Футболистов</span></div><div class="stat"><b>${totalOwned()}</b><span>Карточек</span></div><div class="stat"><b>${countDupes()}</b><span>Дубликатов</span></div></div>${activePack?packRevealView():`<div class="offer"><h3>Последние распаковки</h3>${state.history.length?`<div class="list">${state.history.slice(0,5).map(h=>`<div class="rowitem"><div><b>${esc(h.label)}</b><small>${esc(h.date)} · ${h.names.map(esc).join(', ')}</small></div><span class="badge">5</span></div>`).join('')}</div>`:'<p class="muted">Пока пусто</p>'}</div>`}`;}
+function earnView(){const ms=milestones(),d=difficulty();return `<div class="section-head"><div><h2>Монеты</h2><div class="muted">Баланс: ${state.coins}</div></div></div><div class="offer"><h3>Ежедневный бонус · +${d.daily}</h3><button class="primary" data-act="daily" ${state.lastDaily===today()?'disabled':''}>${state.lastDaily===today()?'Уже получен сегодня':'Забрать бонус'}</button></div><h3 style="color:#f2e3c3">Награды альбома</h3><div class="list">${ms.map(x=>`<div class="rowitem"><div><b>${x.done?'🏅':'🔒'} ${x.title}</b><small>${x.n} разных карточек · ${x.reward} монет</small></div><button data-act="milestone" data-id="${x.id}" ${!x.done||x.claimed?'disabled':''}>${x.claimed?'Получено':x.done?'Забрать':'В процессе'}</button></div>`).join('')}</div>`;}
+function claimDaily(){if(state.lastDaily===today())return;state.coins+=difficulty().daily;state.lastDaily=today();save();render();toast('Ежедневный бонус получен.');}
+function achievementsView(){return `<div class="section-head"><div><h2>Достижения</h2><div class="muted">${state.earnedAchievements.length} / ${ACHIEVEMENTS.length} открыто</div></div></div><div class="progress"><i style="width:${state.earnedAchievements.length/ACHIEVEMENTS.length*100}%"></i></div><div class="list">${ACHIEVEMENTS.map(a=>{const done=state.earnedAchievements.includes(a.id);return `<div class="rowitem achievement"><span class="medal">${done?a.icon:'🔒'}</span><div style="flex:1"><b>${esc(a.title)}</b><small>${esc(a.desc)}</small></div><span class="badge">${done?'+'+a.reward+' 🪙':'+'+a.reward+' 🪙'}</span></div>`;}).join('')}</div>`;}
+function render(){nav();hud();const m=$('main');if(tab==='shop')m.innerHTML=shopView();else if(tab==='album')m.innerHTML=albumView();else if(tab==='duplicates')m.innerHTML=duplicatesView();else if(tab==='earn')m.innerHTML=earnView();else if(tab==='achievements')m.innerHTML=achievementsView();}
+// Musical, original early-2000s football-game inspired loop: bright synth lead, warm chords, bass and restrained percussion.
+function stopMusic(){musicOn=false;state.settings.music=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;save();}
+function startMusic(){const a=audio();if(!a)return;musicOn=true;state.settings.music=true;save();if(musicTimer)clearInterval(musicTimer);const bpm=112,beat=60/bpm,stepDur=beat/2;let bar=0;const progression=[[110,138.59,164.81],[82.41,110,130.81],[98,123.47,146.83],[73.42,98,123.47]];const lead=[0,7,12,7,4,7,12,16,14,12,7,4,7,12,7,2];
+ const env=(gain,t,attack,decay,peak)=>{gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(peak,t+attack);gain.gain.exponentialRampToValueAtTime(.0001,t+attack+decay);};
+ const tone=(freq,t,dur,type,peak,filter=5000)=>{const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);f.type='lowpass';f.frequency.value=filter;env(g,t,.012,dur,peak*volume);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.04);};
+ const kick=(t)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);env(g,t,.002,.18,.24*volume);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.21);};
+ const noise=(t,dur,peak,high)=>{const n=ctx.createBufferSource(),buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;n.buffer=buf;const f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='highpass';f.frequency.value=high;env(g,t,.002,dur,peak*volume);n.connect(f);f.connect(g);g.connect(ctx.destination);n.start(t);n.stop(t+dur);};
+ const schedule=()=>{if(!musicOn||!ctx)return;const t=ctx.currentTime+.06,ch=progression[bar%4];for(let i=0;i<8;i++){const at=t+i*stepDur;const note=lead[(bar*4+i)%lead.length];tone(ch[0]*Math.pow(2,note/12),at,.24,'sawtooth',.055,2600);if(i%2===0)tone(ch[1]*2,at,.42,'triangle',.022,3200);if(i===0||i===4)kick(at);else noise(at,.045,.045,7000);if(i===2||i===6)noise(at,.12,.065,1800);}for(let n=0;n<3;n++)tone(ch[n],t,.95,'sine',.018,1000);tone(ch[0]/2,t,.9,'triangle',.07,500);bar++;};schedule();musicTimer=setInterval(schedule,beat*4*1000);}
+function rareSfx(){if(!sfxOn)return;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>sfx(f,.16),i*95));}
+// Extend existing click actions without replacing the safe, delegated handlers.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='difficulty'){setDifficulty(b.dataset.mode);return;}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="next-reveal"]');if(!b)return;e.stopImmediatePropagation();if(revealIndex<5){revealIndex++;state.revealIndex=revealIndex;save();render();const id=pending[revealIndex-1];if(id&&players[id-1].rarity>=2)rareSfx();else sfx(540,.1);}},true);
+// Add the achievements destination to navigation state and persist pack reveal progress.
+const oldHud=hud;hud=function(){oldHud();};
+const oldSellOne=sellOne;sellOne=function(id){const before=countDupes();oldSellOne(id);const sold=before-countDupes();if(sold>0){state.soldCount=(state.soldCount||0)+sold;save();awardAchievements();}};
+const oldSellAll=sellAll;sellAll=function(){const before=countDupes();oldSellAll();const sold=before-countDupes();if(sold>0){state.soldCount=(state.soldCount||0)+sold;save();awardAchievements();}};
+const oldClaimDaily=claimDaily;claimDaily=function(){oldClaimDaily();awardAchievements();};
+const oldClaimMilestone=claimMilestone;claimMilestone=function(id){oldClaimMilestone(id);awardAchievements();};
+// Validate the full roster and role spread before the game starts.
+const rosterNames=new Set(players.map(p=>p.name.toLocaleLowerCase('ru')));if(players.length!==200||rosterNames.size!==200||players.some((p,i)=>p.id!==i+1||!p.name||!p.country||!['GK','DF','MF','FW'].includes(p.pos)||!Number.isInteger(p.rating)||p.rating<1||p.rating>99||!p.stats||Object.values(p.stats).some(v=>!Number.isInteger(v)||v<1||v>99)))throw new Error('Инженер QA: проверка ростера не пройдена — проверь ID, дубли, позиции и характеристики.');
+
+
+// GRAND COLLECTION EDITION: persistent story, idle economy and collector systems.
+const STORY_CHAPTERS=[
+ {title:'Старый альбом',text:'После дождливого дня дедушка достал с антресоли потёртый альбом. Между страницами лежала записка: «Футбол — это люди, которых мы помним». На первой странице не хватало почти всех карточек.',goal:1,reward:20},
+ {title:'Первые монетки',text:'Мальчишка помогает соседям, выносит газеты и собирает мелочь. У киоска пахнет свежей типографской краской, а из радиоприёмника доносится голос комментатора.',goal:5,reward:35},
+ {title:'Дворовые обмены',text:'Во дворе быстро узнают о новой коллекции. У каждого свои любимцы: кто-то собирает вратарей, кто-то охотится за нападающими, а дедушка ценит старые футбольные истории.',goal:15,reward:55},
+ {title:'Большая коллекция',text:'Постепенно киоск становится местом встречи болельщиков. После школы здесь спорят о лучших форвардах, вспоминают сейвы и обсуждают матчи, которые показывали по старому телевизору.',goal:35,reward:100},
+ {title:'Голоса трибун',text:'В выходной дедушка берёт мальчишку на стадион. Шум трибун накрывает с головой, судейский свисток разрезает воздух, а незнакомые люди обнимаются после гола. Теперь футбол для него — не только карточки.',goal:60,reward:125},
+ {title:'Большие сборные',text:'На страницах альбома появляются целые футбольные поколения. Мальчишка учится узнавать школы разных стран, уважать защитников и ценить тех, кто отдаёт решающий пас.',goal:90,reward:150},
+ {title:'Дворовый финал',text:'Соседи устраивают турнир у школы. Кто-то играет в старых бутсах, кто-то — в кедах, но каждый выкладывается до последнего. После финального свистка соперники вместе идут к киоску.',goal:130,reward:180},
+ {title:'Альбом мечты',text:'Последние пустые места постепенно заполняются. Дедушка улыбается: теперь этот альбом хранит уже две истории — его юность и новое футбольное детство. А у футбола, как известно, всегда будет следующий матч.',goal:200,reward:250}
+];
+// Энциклопедия: короткие исторические заметки и проверяемые игровые профили.
+// Годы активности и описания заданы для известных фигур; для остальных не выдумываем биографии.
+const PLAYER_NOTES={
+'Пеле':['1940–2022','1956–1977','Король футбола; трёхкратный чемпион мира со сборной Бразилии.'],
+'Диего Марадона':['1960–2020','1976–1997','Аргентинский плеймейкер, капитан чемпионов мира 1986 года.'],
+'Йохан Кройф':['1947–2016','1964–1984','Символ тотального футбола; выдающийся игрок и позднее влиятельный тренер.'],
+'Франц Беккенбауэр':['1945–2024','1964–1983','«Кайзер» немецкого футбола, центральный защитник и либеро.'],
+'Эйсебио':['1942–2014','1957–1979','Португальская легенда и один из главных бомбардиров своего поколения.'],
+'Мишель Платини':['1955–','1972–1987','Французский маэстро полузащиты, победитель чемпионата Европы 1984 года.'],
+'Зико':['1953–','1971–1994','Бразильский атакующий полузащитник, известный техникой и исполнением стандартов.'],
+'Паоло Росси':['1956–2020','1973–1987','Герой сборной Италии на победном чемпионате мира 1982 года.'],
+'Гарринча':['1933–1983','1951–1972','Бразильский вингер, прославившийся дриблингом и игрой на фланге.'],
+'Бобби Чарльтон':['1937–2023','1956–1973','Легенда английского футбола и чемпион мира 1966 года.'],
+'Роналдо':['1976–','1993–2011','Бразильский нападающий, двукратный чемпион мира и обладатель феноменального ускорения.'],
+'Зинедин Зидан':['1972–','1989–2006','Французский плеймейкер, чемпион мира 1998 и Европы 2000 года.'],
+'Роналдиньо':['1980–','1998–2015','Бразильский мастер финтов и импровизации, обладатель «Золотого мяча» 2005 года.'],
+'Ривалдо':['1972–','1991–2015','Левоногий атакующий игрок сборной Бразилии, чемпион мира 2002 года.'],
+'Паоло Мальдини':['1968–','1984–2009','Символ обороны «Милана» и сборной Италии, мастер чтения игры.'],
+'Марко ван Бастен':['1964–','1981–1995','Нидерландский форвард с выдающейся техникой и ударом; чемпион Европы 1988 года.'],
+'Рууд Гуллит':['1962–','1979–1998','Универсальный нидерландский футболист, сочетавший мощь, технику и лидерство.'],
+'Франко Барези':['1960–','1977–1997','Капитан «Милана», один из эталонов игры либеро и организации обороны.'],
+'Роберто Баджо':['1967–','1982–2004','Итальянский виртуоз, обладатель «Золотого мяча» 1993 года.'],
+'Ромарио':['1966–','1985–2009','Бразильский голеадор и чемпион мира 1994 года.'],
+'Лотар Маттеус':['1961–','1979–2000','Капитан сборной ФРГ/Германии, чемпион мира 1990 года.'],
+'Алессандро Дель Пьеро':['1974–','1991–2014','Легенда «Ювентуса», известный техникой и точными ударами.'],
+'Тьерри Анри':['1977–','1994–2014','Французский нападающий, чемпион мира 1998 и Европы 2000 года.'],
+'Деннис Бергкамп':['1969–','1986–2006','Нидерландский форвард, знаменитый первым касанием и тонкой техникой.'],
+'Габриэль Батистута':['1969–','1988–2005','Аргентинский центрфорвард с мощным ударом; участник трёх чемпионатов мира.'],
+'Дэвид Бекхэм':['1975–','1992–2013','Английский полузащитник, прославившийся подачами, передачами и штрафными.'],
+'Луиш Фигу':['1972–','1989–2009','Португальский вингер, обладатель «Золотого мяча» 2000 года.'],
+'Эрик Кантона':['1966–','1983–1997','Французский форвард, ставший культовой фигурой «Манчестер Юнайтед».'],
+'Христо Стоичков':['1966–','1982–2003','Болгарский нападающий, обладатель «Золотого мяча» 1994 года.'],
+'Георге Хаджи':['1965–','1982–2001','Румынский плеймейкер, известный мощным ударом и творческой игрой.'],
+'Давор Шукер':['1968–','1984–2003','Хорватский форвард, лучший бомбардир чемпионата мира 1998 года.'],
+'Джордж Веа':['1966–','1985–2003','Либерийский нападающий, обладатель «Золотого мяча» 1995 года.'],
+"Самюэль Это'о":['1981–','1997–2019','Камерунский форвард, многократный победитель Лиги чемпионов.'],
+'Роберто Карлос':['1973–','1991–2015','Бразильский левый защитник с мощным ударом и подключениями в атаку.'],
+'Кафу':['1970–','1989–2008','Бразильский защитник, единственный игрок, выходивший в трёх финалах ЧМ подряд.'],
+'Фабио Каннаваро':['1973–','1992–2011','Итальянский центральный защитник, капитан чемпионов мира 2006 года.'],
+'Алессандро Неста':['1976–','1993–2014','Итальянский защитник, ценившийся за выбор позиции и чистый отбор.'],
+'Рауль':['1977–','1994–2015','Испанский нападающий и многолетний лидер «Реала».'],
+'Андрей Шевченко':['1976–','1993–2012','Украинский форвард, обладатель «Золотого мяча» 2004 года.'],
+'Рене Игита':['1966–','1985–2010','Колумбийский вратарь, прославившийся смелой игрой далеко от ворот.'],
+'Хосе Луис Чилаверт':['1965–','1982–2004','Парагвайский вратарь, известный голами со стандартов.'],
+'Тони Шумахер':['1954–','1972–1996','Вратарь сборной ФРГ, финалист чемпионатов мира 1982 и 1986 годов.'],
+'Андони Субисаррета':['1961–','1980–1998','Испанский голкипер, выступавший на четырёх чемпионатах мира.'],
+'Дида':['1973–','1992–2015','Бразильский вратарь, победитель чемпионата мира 2002 года.'],
+'Карлес Пуйоль':['1978–','1999–2014','Капитан «Барселоны» и сборной Испании, чемпион мира 2010 года.'],
+'Филипп Лам':['1983–','2002–2017','Немецкий универсал и капитан чемпионов мира 2014 года.'],
+'Тони Адамс':['1966–','1983–2002','Капитан «Арсенала», один из самых узнаваемых английских защитников.'],
+'Серхио Рамос':['1986–','2003–','Испанский защитник, чемпион мира 2010 и Европы 2008/2012.']
+};
+const ERAS=[
+ {name:'Золотые 70-е',years:'1970–1979',text:'Эпоха великих индивидуальностей, ярких сборных и рождения новых футбольных идей. Бразилия 1970 года, Нидерланды с тотальным футболом, немецкая дисциплина и южноамериканская фантазия.'},
+ {name:'Великие 80-е',years:'1980–1989',text:'Десятилетие Марадоны, Платини, Зико, Румменигге и великих клубных команд. Тактика становилась сложнее, а телевизионные трансляции превращали звёзд в героев миллионов.'},
+ {name:'Незабываемые 90-е',years:'1990–1999',text:'Маттеус, Баджо, Ромарио, Стоичков, Бергкамп, Роналдо и Зидан. Футбол стал глобальным зрелищем, а чемпионаты мира 1994 и 1998 годов подарили новые поколения легенд.'},
+ {name:'Новая эпоха',years:'2000–2009',text:'Появление новых суперзвёзд и развитие скоростного, техничного футбола. На первый план вышли новые поколения лидеров клубов и сборных.'}
+];
+function playerNote(p){return PLAYER_NOTES[p.name]||['Архивная запись','Годы уточняются','Футболист коллекционного выпуска. Игровые характеристики — условная оценка для баланса, а не официальная статистика.'];}
+function encyclopediaView(){return `<div class="section-head"><div><h2>📚 Футбольная энциклопедия</h2><div class="muted">Легенды, эпохи и короткие исторические заметки. Игровой рейтинг не является официальной статистикой.</div></div><span class="badge">${players.length} записей</span></div><div class="filters"><input id="ency-search" type="search" placeholder="Найти футболиста…"><select id="ency-era"><option value="">Все эпохи</option>${ERAS.map((e,i)=>`<option value="${i}">${e.name}</option>`).join('')}</select><select id="ency-pos"><option value="">Все позиции</option>${Object.entries(posNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div class="list" id="ency-list">${encyclopediaRows(players)}</div><h3 style="color:#f2e3c3;margin-top:22px">Эпохи футбола</h3><div class="series-grid">${ERAS.map(e=>`<article class="series-card"><h3>${e.name}</h3><div class="meter">${e.years}</div><p class="muted">${e.text}</p></article>`).join('')}</div><div class="offer" style="margin-top:14px"><h3>Архив чемпионатов мира</h3><p>Мексика-1986, Италия-1990, США-1994 и Франция-1998 — четыре турнира, которые задают исторический маршрут этой коллекции. Серии альбома посвящены игрокам эпохи; они не заменяют официальные протоколы составов.</p></div>`;}
+function encyclopediaRows(list){return list.map(p=>{const n=playerNote(p);return `<details class="rowitem" style="display:block"><summary><b>№${String(p.id).padStart(3,'0')} · ${esc(p.name)}</b><small>${esc(p.country)} · ${posNames[p.pos]} · ${rarityNames[p.rarity]}</small></summary><p class="muted"><b>${esc(n[1])}</b> · ${esc(n[0])}</p><p>${esc(n[2])}</p><small>Игровая оценка: ${p.rating} OVR · карточка ${state.owned[p.id]?'есть в твоём альбоме':'пока не найдена'}</small></details>`;}).join('')||'<p class="muted">По этому запросу ничего не найдено.</p>';}
+function updateEncyclopedia(){const q=($('ency-search')?.value||'').trim().toLocaleLowerCase('ru'),pos=$('ency-pos')?.value||'',era=$('ency-era')?.value||'';let list=players.filter(p=>(!q||(p.name+' '+p.country).toLocaleLowerCase('ru').includes(q))&&(!pos||p.pos===pos));if(era!==''){const range=[[1970,1979],[1980,1989],[1990,1999],[2000,2009]][+era];list=list.filter(p=>{const n=playerNote(p)[1].match(/(19|20)\d{2}/g);return !n||n.length===0||n.some(y=>+y>=range[0]&&+y<=range[1]);});}$('ency-list').innerHTML=encyclopediaRows(list);}
+function idsByNames(names){return [...new Set(names.map(n=>players.find(p=>p.name.toLocaleLowerCase('ru')===n.toLocaleLowerCase('ru'))?.id).filter(Boolean))];}
+const SERIES=[
+ {id:'wc86',name:'Мексика 1986 · Рука и гений',desc:'Подборка известных участников чемпионата мира в Мексике. Состав серии ограничен футболистами, присутствующими в текущем выпуске.',ids:idsByNames(['Диего Марадона','Мишель Платини','Зико','Лотар Маттеус','Сократес','Энцо Франческоли','Карека']),reward:35},
+ {id:'wc90',name:'Италия 1990 · Лето легенд',desc:'Игроки, связанные с чемпионатом мира 1990 года: лидеры сборных и герои турнира.',ids:idsByNames(['Лотар Маттеус','Диего Марадона','Роберто Баджо','Клаудио Каниджа','Рууд Гуллит','Марко ван Бастен','Георге Хаджи','Юрген Клинсманн']),reward:40},
+ {id:'wc94',name:'США 1994 · Новая волна',desc:'Звёзды чемпионата мира 1994 года, включая победителей и ярких индивидуалистов.',ids:idsByNames(['Ромарио','Роберто Баджо','Христо Стоичков','Георге Хаджи','Паоло Мальдини','Франко Барези','Дунга','Бебето']),reward:45},
+ {id:'wc98',name:'Франция 1998 · Мир футбола',desc:'Звёзды чемпионата мира во Франции: атакующие мастера, лидеры и защитники.',ids:idsByNames(['Зинедин Зидан','Роналдо','Ривалдо','Деннис Бергкамп','Давор Шукер','Габриэль Батистута','Дэвид Бекхэм','Луиш Фигу','Роберто Карлос','Кафу']),reward:50},
+ {id:'seventies',name:'Легенды 70-х',desc:'Футболисты, чьи карьеры определили семидесятые.',ids:idsByNames(['Пеле','Йохан Кройф','Эйсебио','Гарринча','Бобби Чарльтон','Франц Беккенбауэр','Зико','Паоло Росси','Сократес','Фалькао']),reward:40},
+ {id:'eighties',name:'Великие 80-е',desc:'Звёзды большого футбола восьмидесятых.',ids:idsByNames(['Диего Марадона','Мишель Платини','Зико','Паоло Росси','Марко ван Бастен','Рууд Гуллит','Франко Барези','Лотар Маттеус','Ромарио','Габриэль Батистута']),reward:45},
+ {id:'nineties',name:'Незабываемые 90-е',desc:'Поколение, которое сделало девяностые особенными.',ids:idsByNames(['Роналдо','Зинедин Зидан','Роналдиньо','Ривалдо','Роберто Баджо','Ромарио','Тьерри Анри','Деннис Бергкамп','Давор Шукер','Дэвид Бекхэм']),reward:50},
+ {id:'keepers',name:'Вратарская школа',desc:'Стражи ворот разных поколений.',ids:players.filter(p=>p.pos==='GK').slice(0,10).map(p=>p.id),reward:30},
+ {id:'artists',name:'Мастера полузащиты',desc:'Игроки, которые управляли ритмом матча.',ids:players.filter(p=>p.pos==='MF').slice(0,10).map(p=>p.id),reward:30},
+ {id:'scorers',name:'Великие бомбардиры',desc:'Нападающие, чьи имена помнят по голам и большим матчам.',ids:players.filter(p=>p.pos==='FW').sort((a,b)=>b.rating-a.rating).slice(0,10).map(p=>p.id),reward:35},
+ {id:'defenders',name:'Искусство обороны',desc:'Защитники, для которых правильная позиция и хладнокровие были искусством.',ids:players.filter(p=>p.pos==='DF').sort((a,b)=>b.rating-a.rating).slice(0,10).map(p=>p.id),reward:35},
+ {id:'continents',name:'Футбольные континенты',desc:'Подборка разных футбольных школ и стран.',ids:idsByNames(['Пеле','Диего Марадона','Йохан Кройф','Эйсебио','Джордж Веа',"Самюэль Это\'о",'Карлос Вальдеррама' ,'Андрей Шевченко','Хидетоси Наката','Хван Сон Хон']),reward:40}
+];
+
+const NPC=[{id:'misha',name:'Миша',likes:'GK',line:'Собираю вратарей. Готов отдать карточку за одну твою повторку.'},{id:'sasha',name:'Сашка',likes:'FW',line:'Мне нужны бомбардиры. Есть лишние карточки нападающих?'},{id:'lena',name:'Лена',likes:'MF',line:'Люблю умных полузащитников и красивые передачи.'},{id:'ded',name:'Дедушка',likes:'DF',line:'Я помню старые времена. Защитники — фундамент любой команды.'}];
+function initGrandState(){state.storyChapter=Number.isInteger(state.storyChapter)?Math.max(0,Math.min(7,state.storyChapter)):0;state.tapLevel=Number.isInteger(state.tapLevel)?Math.max(1,Math.min(1000,state.tapLevel)):1;state.autoLevel=Number.isInteger(state.autoLevel)?Math.max(0,Math.min(1000,state.autoLevel)):0;state.lastIncomeAt=Number.isFinite(state.lastIncomeAt)?Math.min(Date.now(),Math.max(0,state.lastIncomeAt)):Date.now();state.claimedSeries=Array.isArray(state.claimedSeries)?state.claimedSeries.filter(v=>SERIES.some(s=>s.id===v)):[];state.npcTrades=Number.isInteger(state.npcTrades)?Math.max(0,state.npcTrades):0;state.tournamentWins=Number.isInteger(state.tournamentWins)?Math.max(0,state.tournamentWins):0;state.museumIds=Array.isArray(state.museumIds)?state.museumIds.filter((v,i,a)=>Number.isInteger(v)&&v>=1&&v<=players.length&&state.owned[v]>0&&a.indexOf(v)===i).slice(-12):[];state.missingOrders=Number.isInteger(state.missingOrders)?Math.max(0,state.missingOrders):0;state.version=4;}
+const oldLoadGrand=load;load=function(){oldLoadGrand();initGrandState();applyOfflineIncome();save(false);};
+function autoRate(){return state.autoLevel*0.35;}
+function applyOfflineIncome(){const now=Date.now(),elapsed=Math.max(0,Math.min(8*3600,(now-state.lastIncomeAt)/1000)),earned=Math.floor(elapsed*autoRate());if(earned>0){const before=state.coins;state.coins=Math.min(1e7,state.coins+earned);state.offlineEarned=earned;state.lastIncomeAt=now;return state.coins-before;}if((now-state.lastIncomeAt)/1000>=8*3600)state.lastIncomeAt=now;return 0;}
+let incomeTicker=null;function startIncomeTicker(){if(incomeTicker)return;incomeTicker=setInterval(()=>{if(!state||document.visibilityState!=='visible'||autoRate()<=0)return;const earned=applyOfflineIncome();if(earned>0)save(false);},1000);}
+function grandTap(){applyOfflineIncome();const gain=state.tapLevel;state.coins=Math.min(1e7,state.coins+gain);state.lastIncomeAt=Date.now();save();awardAchievements();const b=document.getElementById('tap-total');if(b)b.textContent='+'+gain+' монет';}
+function buyUpgrade(kind){applyOfflineIncome();if(kind==='tap'){const cost=25*state.tapLevel;if(state.coins<cost){toast('Нужно ещё немного монет.');return;}state.coins-=cost;state.tapLevel++;}else{const cost=45+state.autoLevel*55;if(state.coins<cost){toast('Пока не хватает монет.');return;}state.coins-=cost;state.autoLevel++;}state.lastIncomeAt=Date.now();save();render();toast('Киоск стал приносить больше монет!');}
+function storyView(){const ch=STORY_CHAPTERS[state.storyChapter];const owned=uniqueOwned();const next=STORY_CHAPTERS[state.storyChapter+1];return `<div class="story-hero"><div class="muted">ГЛАВА ${Math.min(state.storyChapter+1,8)} · МЕЧТА ОДНОГО МАЛЬЧИШКИ</div><h2>${ch?ch.title:'История продолжается'}</h2><p class="story-quote">${ch?ch.text:'Альбом почти заполнен. Но у настоящей футбольной любви нет финального свистка.'}</p><div class="pitch-line"></div><div class="muted">Собрано разных футболистов: ${owned} · цель главы: ${ch?ch.goal:'выполнена'}</div><div class="progress"><i style="width:${ch?Math.min(100,owned/ch.goal*100):100}%"></i></div>${ch&&owned>=ch.goal?`<button class="primary" data-act="story-next">Завершить главу · +${ch.reward} 🪙</button>`:'<span class="badge">Продолжай коллекцию — история развивается вместе с тобой</span>'}</div><div class="offer"><h3>Записка дедушки</h3><p>«Не гонись только за редкими карточками. Вспоминай матчи, спорь о лучших игроках, делись находками. В этом и есть футбол».</p></div><div class="offer"><h3>Атмосфера стадиона</h3><p>Гул трибун, свисток арбитра, короткая перекличка болельщиков и мяч, стучащий об асфальт после школы. Это история не о цифрах — это история любви к игре.</p><button class="ghost" data-act="stadium-sound">🔊 Включить / выключить стадион</button><span class="small-note" id="stadium-status">Звук включается только по нажатию.</span></div>`;}
+function collectionsView(){return `<div class="section-head"><div><h2>🏆 Тематические альбомы</h2><div class="muted">Подборки и коллекционные серии. Прогресс считается по карточкам, которые уже есть в твоём альбоме.</div></div></div><div class="series-grid">${SERIES.map(s=>{const have=s.ids.filter(id=>state.owned[id]>0).length,done=s.ids.length>0&&have===s.ids.length,claimed=state.claimedSeries.includes(s.id);return `<div class="series-card"><h3>${s.name}</h3><div class="muted">${s.desc}</div><div class="meter">${have}/${s.ids.length}</div><div class="progress"><i style="width:${have/s.ids.length*100}%"></i></div><div class="small-note">Награда за подборку: ${s.reward} монет</div><button class="${done&&!claimed?'primary':'ghost'}" data-act="series-reward" data-id="${s.id}" ${!done||claimed?'disabled':''}>${claimed?'Награда получена':done?'Забрать награду':'Заполнить подборку'}</button><details style="margin-top:9px"><summary>Состав подборки</summary><div class="small-note">${s.ids.map(id=>`${state.owned[id]?'✓':'○'} ${esc(players[id-1]?.name||'Карточка')}`).join('<br>')}</div></details></div>`;}).join('')}</div><div class="offer" style="margin-top:14px"><h3>Бюро недостающих карточек</h3><p>Не хватает одной находки? Заказ доступен для обычных и серебряных карточек, которые ещё не попали в альбом. Цена — 28 монет. Редкие карточки нужно искать в пакетиках и обменах.</p><div class="filters"><select id="missing-select">${players.filter(p=>!state.owned[p.id]&&p.rarity<=1).slice(0,120).map(p=>`<option value="${p.id}">№${p.id} · ${esc(p.name)} · ${p.country}</option>`).join('')}</select><button class="primary" data-act="missing-buy">Заказать за 28 🪙</button></div></div>`;}
+function tradeView(){return `<div class="section-head"><div><h2>🤝 Дворовые обмены</h2><div class="muted">Четыре знакомых коллекционера. Обмен локальный, без сети.</div></div></div><div class="series-grid">${NPC.map(n=>{const candidates=players.filter(p=>p.pos===n.likes&&state.owned[p.id]>0&&(state.owned[p.id]>1));const target=players.find(p=>p.pos===n.likes&&!state.owned[p.id]);return `<div class="series-card"><h3>${n.name}</h3><p class="muted">${n.line}</p><div class="small-note">${candidates.length?'У тебя есть подходящие дубликаты.':'Поищи дубликаты нужной позиции.'}</div><button class="primary" data-act="npc-trade" data-id="${n.id}" ${!candidates.length||!target?'disabled':''}>${!target?'Пока нечего предложить':'Обменять дубликат на новую карточку'}</button></div>`;}).join('')}</div><div class="offer"><b>Обмен — это не продажа.</b><p>Коллекционер отдаёт одну новую карточку выбранной позиции в обмен на один твой дубликат той же позиции. Первый экземпляр никогда не теряется.</p></div>`;}
+function museumView(){const featured=(state.museumIds.length?players.filter(p=>state.museumIds.includes(p.id)&&state.owned[p.id]>0):players.filter(p=>state.owned[p.id]>0).sort((a,b)=>b.rating-a.rating).slice(0,12));return `<div class="section-head"><div><h2>🖼 Личный музей</h2><div class="muted">Витрина твоих футбольных воспоминаний</div></div></div><div class="statsgrid"><div class="stat"><b>${uniqueOwned()}</b><span>Экспонатов</span></div><div class="stat"><b>${state.npcTrades}</b><span>Обменов</span></div><div class="stat"><b>${state.tournamentWins}</b><span>Дворовых побед</span></div></div><div class="museum-grid">${featured.length?featured.map(p=>`<div class="museum-slot"><div style="font-size:30px">⚽</div><b>${esc(p.name)}</b><span class="small-note">${esc(p.country)} · ${p.rating} OVR</span><button class="ghost" data-act="museum-toggle" data-id="${p.id}">${state.museumIds.includes(p.id)?'Убрать с витрины':'Выставить'}</button></div>`).join(''):'<div class="museum-slot">Твоя первая карточка станет первым экспонатом.</div>'}</div><div class="offer" style="margin-top:12px"><h3>Дворовый турнир</h3><p>Собери команду из пяти имеющихся карточек. Это лёгкое состязание на основе силы коллекции, а не футбольный симулятор.</p><button class="primary" data-act="tournament" ${uniqueOwned()<5?'disabled':''}>Сыграть матч во дворе</button><div class="small-note">Нужно минимум 5 разных карточек. Награда за победу: 18–35 монет.</div></div>`;}
+function moreView(){return `<div class="section-head"><div><h2>⚙ Ещё</h2><div class="muted">Настройки, звук и инструменты коллекционера</div></div></div><div class="series-grid"><div class="series-card"><h3>🎵 Музыка и звуки</h3><p class="muted">Оригинальная электронная мелодия и короткие звуковые эффекты. Воспроизведение запускается только после нажатия.</p><button class="primary" data-act="settings">Настроить звук</button></div><div class="series-card"><h3>💾 Сохранение</h3><p class="muted">Экспортируй резервную копию, чтобы перенести коллекцию на другое устройство.</p><button class="primary" data-act="settings">Экспорт / импорт</button></div><div class="series-card"><h3>🏅 Достижения</h3><p class="muted">Открыто ${state.earnedAchievements.length} из ${ACHIEVEMENTS.length} наград.</p><button class="ghost" data-act="go-tab" data-tab-target="achievements">Посмотреть достижения</button></div><div class="series-card"><h3>🖼 Музей</h3><p class="muted">${state.museumIds.length} карточек выставлено на личной витрине.</p><button class="ghost" data-act="go-tab" data-tab-target="museum">Открыть музей</button></div></div><div class="offer" style="margin-top:12px"><h3>О проекте</h3><p>КИОСК 98 — автономная футбольная коллекционная игра. В первом выпуске — 200 записей из большой запланированной коллекции. Рейтинги и игровые характеристики условные, не являются официальной статистикой.</p><p class="small-note">Слоган: «Легенды футбола. История одной мечты».</p></div>`;}
+function extraView(){const rate=autoRate();return `<div class="section-head"><div><h2>🪙 Монеты и развитие киоска</h2><div class="muted">Ручной заработок и небольшой автоматический доход</div></div></div><div class="tap-zone"><button class="tap-button" data-act="grand-tap">⚽ Заработать монеты<br><span class="small-note">Нажми — получи ${state.tapLevel}</span><div id="tap-total" class="small-note">Твой вклад в коллекцию</div></button><div class="offer"><h3>Автоматический доход</h3><div class="meter">${rate.toFixed(2)} монеты/сек.</div><p class="muted">Доход начисляется автоматически, пока игра открыта. После возвращения начисляется накопленное за время отсутствия — максимум за 8 часов.</p><span class="badge">Уровень ${state.autoLevel}</span></div></div><div class="series-grid" style="margin-top:12px"><div class="offer"><h3>Улучшить заработок</h3><p>Сильнее нажимай — быстрее копи на пакетики.</p><button class="primary" data-act="upgrade-tap">Улучшить · ${25*state.tapLevel} 🪙</button></div><div class="offer"><h3>Помощник киоска</h3><p>Помощник приносит монеты, пока ты занимаешься альбомом.</p><button class="primary" data-act="upgrade-auto">Нанять / улучшить · ${45+state.autoLevel*55} 🪙</button></div></div><div class="offer" style="margin-top:12px"><h3>Ежедневный бонус · +${difficulty().daily}</h3><button class="primary" data-act="daily" ${state.lastDaily===today()?'disabled':''}>${state.lastDaily===today()?'Уже получен сегодня':'Забрать бонус'}</button></div><div class="offer" style="margin-top:12px"><h3>Настройки и сохранение</h3><button data-act="settings">Открыть настройки, экспорт и импорт</button></div>`;}
+const oldRenderGrand=render;render=function(){nav();hud();const m=$('main');if(activePack){m.innerHTML=shopView();return;}if(tab==='shop')m.innerHTML=shopView();else if(tab==='album')m.innerHTML=albumView();else if(tab==='duplicates')m.innerHTML=duplicatesView();else if(tab==='earn')m.innerHTML=extraView();else if(tab==='achievements')m.innerHTML=achievementsView();else if(tab==='story')m.innerHTML=storyView();else if(tab==='collections')m.innerHTML=collectionsView();else if(tab==='trade')m.innerHTML=tradeView();else if(tab==='museum')m.innerHTML=museumView();else if(tab==='encyclopedia')m.innerHTML=encyclopediaView();else if(tab==='more')m.innerHTML=moreView();};
+const oldNavGrand=nav;nav=function(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));};
+// One delegated handler for new screens; existing legacy handlers remain intact.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='go-tab'){tab=b.dataset.tabTarget||'shop';render();return;}if(a==='stadium-sound'){stadiumSoundToggle();return;}if(a==='grand-tap'){grandTap();return;}if(a==='upgrade-tap'){buyUpgrade('tap');return;}if(a==='upgrade-auto'){buyUpgrade('auto');return;}if(a==='story-next'){const ch=STORY_CHAPTERS[state.storyChapter];if(ch&&uniqueOwned()>=ch.goal){state.coins+=ch.reward;state.storyChapter++;save();render();toast('Глава пройдена. Новая страница истории!');}return;}if(a==='series-reward'){const s=SERIES.find(x=>x.id===b.dataset.id);if(s&&!state.claimedSeries.includes(s.id)&&s.ids.length>0&&s.ids.every(id=>state.owned[id]>0)){state.coins+=s.reward;state.claimedSeries.push(s.id);save();render();toast('Подборка завершена!');}return;}if(a==='missing-buy'){const id=+$('missing-select')?.value,p=players[id-1];if(!p||state.owned[id]||p.rarity>1){toast('Эта карточка уже есть или недоступна для заказа.');return;}if(state.coins<28){toast('Нужно 28 монет.');return;}state.coins-=28;state.owned[id]=1;state.missingOrders++;save();render();toast('Карточка доставлена в альбом!');return;}if(a==='npc-trade'){const n=NPC.find(x=>x.id===b.dataset.id);if(!n)return;const give=players.find(p=>p.pos===n.likes&&(state.owned[p.id]||0)>1),take=players.find(p=>p.pos===n.likes&&!state.owned[p.id]);if(!give||!take)return;state.owned[give.id]--;state.owned[take.id]=1;state.npcTrades++;save();render();toast(`${n.name} обменялся с тобой карточками!`);return;}if(a==='museum-toggle'){const id=+b.dataset.id;state.museumIds=state.museumIds.includes(id)?state.museumIds.filter(x=>x!==id):[...state.museumIds,id].slice(-12);save();render();return;}if(a==='tournament'){if(uniqueOwned()<5)return;const team=players.filter(p=>state.owned[p.id]>0).sort((a,b)=>b.rating-a.rating).slice(0,5),power=team.reduce((v,p)=>v+p.rating,0)/5;const win=Math.random()<Math.min(.88,Math.max(.25,(power-62)/38));if(win){const prize=18+Math.floor(Math.random()*18);state.coins+=prize;state.tournamentWins++;toast(`Победа во дворе! +${prize} монет.`);}else toast('Ничья после упорной игры. В следующий раз повезёт!');save();render();return;}},true);
+
+let stadiumTimer=null,stadiumWhistleTimer=null,stadiumOn=false;
+function stadiumWhistle(){if(!stadiumOn||!ctx)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(2100,t);o.frequency.linearRampToValueAtTime(1750,t+.65);o.frequency.linearRampToValueAtTime(1950,t+1.1);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035*volume,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.28);}
+function stadiumSoundToggle(){if(stadiumOn){clearInterval(stadiumTimer);clearInterval(stadiumWhistleTimer);stadiumTimer=null;stadiumWhistleTimer=null;stadiumOn=false;toast('Стадионный звук выключен.');return;}const ac=audio();if(!ac){toast('Звук недоступен в этом браузере.');return;}stadiumOn=true;const crowd=()=>{if(!stadiumOn||!ctx)return;const t=ctx.currentTime,buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.65),ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.15+Math.random()*.2);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;f.type='lowpass';f.frequency.value=650;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.025*volume,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.62);src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t);src.stop(t+.66);};crowd();stadiumTimer=setInterval(crowd,950);stadiumWhistle();stadiumWhistleTimer=setInterval(stadiumWhistle,14000);toast('Стадионный фон включён.');}
+
+// Keep passive income bounded and save the timestamp without running a permanent timer.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){applyOfflineIncome();save(false);if(tab==='earn')render();}else if(stadiumOn){clearInterval(stadiumTimer);clearInterval(stadiumWhistleTimer);stadiumTimer=null;stadiumWhistleTimer=null;stadiumOn=false;}});
+document.addEventListener('click',()=>{if(!activePack&&autoRate()>0){applyOfflineIncome();save(false);}},true);
+
+load();render();startIncomeTicker();
+</script></body></html>
